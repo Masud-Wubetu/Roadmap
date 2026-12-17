@@ -1,26 +1,205 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0b132b;
+}
+
+.dark {
+  --background: #0b1120;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-hand: var(--font-hand);
+  --font-notebook: var(--font-notebook);
+  --font-mono: var(--font-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-hand {
+  font-family: var(--font-hand), var(--font-notebook), cursive;
+  letter-spacing: 0.01em;
+}
+
+.bg-exercise-book h1,
+.bg-exercise-book h2 {
+  font-family: var(--font-notebook), var(--font-display), cursive;
+  letter-spacing: 0.01em;
+}
+
+.bg-exercise-book {
+  position: relative;
+  background-color: #faf9f5;
+  background-image:
+    /* 4-corner fire/ember glow */
+    radial-gradient(circle at 0% 0%, rgba(249, 115, 22, 0.34) 0%, rgba(239, 68, 68, 0.16) 14%, transparent 32%),
+    radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.34) 0%, rgba(239, 68, 68, 0.16) 14%, transparent 32%),
+    radial-gradient(circle at 0% 100%, rgba(249, 115, 22, 0.30) 0%, rgba(239, 68, 68, 0.14) 14%, transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.30) 0%, rgba(239, 68, 68, 0.14) 14%, transparent 32%),
+    /* Vertical red exercise-book margin line */
+    linear-gradient(to right, transparent 56px, rgba(239, 68, 68, 0.28) 56px, rgba(239, 68, 68, 0.28) 58px, transparent 58px),
+    /* Horizontal ruled lines */
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(59, 130, 246, 0.16) 32px);
+}
+
+.dark .bg-exercise-book {
+  background-color: #0b1120;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(249, 115, 22, 0.16) 0%, rgba(239, 68, 68, 0.07) 14%, transparent 32%),
+    radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.16) 0%, rgba(239, 68, 68, 0.07) 14%, transparent 32%),
+    radial-gradient(circle at 0% 100%, rgba(249, 115, 22, 0.14) 0%, rgba(239, 68, 68, 0.06) 14%, transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.14) 0%, rgba(239, 68, 68, 0.06) 14%, transparent 32%),
+    linear-gradient(to right, transparent 56px, rgba(248, 113, 113, 0.18) 56px, rgba(248, 113, 113, 0.18) 58px, transparent 58px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(96, 165, 250, 0.09) 32px);
+}
+
+.bg-exercise-book--orange {
+  background-color: #fff5ef;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(234, 88, 12, 0.28) 0%, rgba(249, 115, 22, 0.12) 16%, transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(234, 88, 12, 0.28) 0%, rgba(249, 115, 22, 0.12) 16%, transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(234, 88, 12, 0.24) 0%, rgba(249, 115, 22, 0.10) 16%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(234, 88, 12, 0.24) 0%, rgba(249, 115, 22, 0.10) 16%, transparent 34%),
+    linear-gradient(to right, transparent 56px, rgba(234, 88, 12, 0.34) 56px, rgba(234, 88, 12, 0.34) 58px, transparent 58px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(234, 88, 12, 0.14) 32px);
+}
+
+.dark .bg-exercise-book--orange {
+  background-color: #17111a;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(234, 88, 12, 0.20) 0%, rgba(249, 115, 22, 0.08) 16%, transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(234, 88, 12, 0.20) 0%, rgba(249, 115, 22, 0.08) 16%, transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(234, 88, 12, 0.16) 0%, rgba(249, 115, 22, 0.07) 16%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(234, 88, 12, 0.16) 0%, rgba(249, 115, 22, 0.07) 16%, transparent 34%),
+    linear-gradient(to right, transparent 56px, rgba(251, 146, 60, 0.22) 56px, rgba(251, 146, 60, 0.22) 58px, transparent 58px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(251, 146, 60, 0.10) 32px);
+}
+
+.bg-exercise-book--blue {
+  background-color: #f2f6ff;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.24) 0%, rgba(59, 130, 246, 0.10) 16%, transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.24) 0%, rgba(59, 130, 246, 0.10) 16%, transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.20) 0%, rgba(59, 130, 246, 0.08) 16%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.20) 0%, rgba(59, 130, 246, 0.08) 16%, transparent 34%),
+    linear-gradient(to right, transparent 56px, rgba(239, 68, 68, 0.28) 56px, rgba(239, 68, 68, 0.28) 58px, transparent 58px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(37, 99, 235, 0.16) 32px);
+}
+
+.dark .bg-exercise-book--blue {
+  background-color: #0b1326;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.20) 0%, rgba(59, 130, 246, 0.08) 16%, transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.20) 0%, rgba(59, 130, 246, 0.08) 16%, transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.16) 0%, rgba(59, 130, 246, 0.07) 16%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.16) 0%, rgba(59, 130, 246, 0.07) 16%, transparent 34%),
+    linear-gradient(to right, transparent 56px, rgba(248, 113, 113, 0.18) 56px, rgba(248, 113, 113, 0.18) 58px, transparent 58px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(96, 165, 250, 0.11) 32px);
+}
+
+.bg-exercise-book--purple {
+  background-color: #f7f2ff;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.24) 0%, rgba(139, 92, 246, 0.10) 16%, transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.24) 0%, rgba(139, 92, 246, 0.10) 16%, transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(124, 58, 237, 0.20) 0%, rgba(139, 92, 246, 0.08) 16%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.20) 0%, rgba(139, 92, 246, 0.08) 16%, transparent 34%),
+    linear-gradient(to right, transparent 56px, rgba(168, 85, 247, 0.30) 56px, rgba(168, 85, 247, 0.30) 58px, transparent 58px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(124, 58, 237, 0.14) 32px);
+}
+
+.dark .bg-exercise-book--purple {
+  background-color: #130f24;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.22) 0%, rgba(139, 92, 246, 0.09) 16%, transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.22) 0%, rgba(139, 92, 246, 0.09) 16%, transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(124, 58, 237, 0.18) 0%, rgba(139, 92, 246, 0.08) 16%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.18) 0%, rgba(139, 92, 246, 0.08) 16%, transparent 34%),
+    linear-gradient(to right, transparent 56px, rgba(192, 132, 252, 0.20) 56px, rgba(192, 132, 252, 0.20) 58px, transparent 58px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(167, 139, 250, 0.11) 32px);
+}
+
+@keyframes bookLeafFoldAway {
+  0% {
+    opacity: 1;
+    transform: perspective(2200px) rotateY(0deg);
+    box-shadow: 0 0 0 rgba(15, 23, 42, 0);
+  }
+  45% {
+    opacity: 0.96;
+    transform: perspective(2200px) rotateY(-58deg) skewY(-1.2deg);
+    box-shadow: 18px 10px 38px rgba(15, 23, 42, 0.22);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(2200px) rotateY(-120deg) skewY(-2deg);
+    box-shadow: 28px 14px 48px rgba(15, 23, 42, 0.3);
+  }
+}
+
+@keyframes bookLeafUnfoldIn {
+  0% {
+    opacity: 0;
+    transform: perspective(2200px) rotateY(-120deg) skewY(-2deg);
+    box-shadow: 28px 14px 48px rgba(15, 23, 42, 0.3);
+  }
+  55% {
+    opacity: 0.96;
+    transform: perspective(2200px) rotateY(-36deg) skewY(-0.8deg);
+    box-shadow: 14px 8px 32px rgba(15, 23, 42, 0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(2200px) rotateY(0deg);
+    box-shadow: 0 0 0 rgba(15, 23, 42, 0);
+  }
+}
+
+@keyframes pageRevealUnder {
+  0% {
+    opacity: 0.65;
+    filter: brightness(0.95);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.animate-book-leaf-next {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: bookLeafFoldAway 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-book-leaf-prev {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: bookLeafUnfoldIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-next,
+.animate-page-prev {
+  animation: pageRevealUnder 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

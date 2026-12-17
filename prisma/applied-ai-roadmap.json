@@ -1,0 +1,2035 @@
+{
+  "yn": [
+    {
+      "id": "foundations",
+      "number": "01",
+      "title": "Foundations",
+      "eyebrow": "Build the floor",
+      "description": "Learn how the web works, set up your tools, master Git, write semantic HTML, style with CSS & Flexbox, and build interactive JavaScript. Follows TOP Foundations.",
+      "color": "amber",
+      "letterToYourself": "You are here to learn fundamentals that will carry you for the next decade. Resist the urge to skip ahead — every concept you master now prevents a dozen debugging nightmares later. Write code every day, even if it's just 30 minutes.",
+      "shareYourWork": "Push Recipes, Landing Page, Rock Paper Scissors, Etch-a-Sketch, and Calculator to GitHub with live demo links. Share on LinkedIn: 'Just completed the Foundations phase — here are 5 projects I built from scratch.'",
+      "qualificationChecklist": [
+        "Comfortable with Git branching, merging, commit discipline, and GitHub remote workflows via CLI.",
+        "Can structure accessible, semantic HTML5 documents with proper document hierarchy, forms, and metadata.",
+        "Proficient in the CSS box model, Flexbox layouts, cascade specificity, and responsive styling.",
+        "Solid understanding of JavaScript variables, functions, control flow, and interactive DOM manipulation."
+      ]
+    },
+    {
+      "id": "intermediate-html-css",
+      "number": "02",
+      "title": "Intermediate HTML & CSS",
+      "eyebrow": "Deepen the craft",
+      "description": "Tables, SVGs, Emmet, default styles, CSS units, custom properties, advanced selectors, positioning, forms, validation, and CSS Grid. Follows TOP Intermediate HTML & CSS.",
+      "color": "teal",
+      "letterToYourself": "This phase fills the gaps between 'I can make a page' and 'I can make a professional page'. CSS custom properties, Grid, and accessible forms are not nice-to-haves — they're the language of modern layouts.",
+      "shareYourWork": "Deploy the Sign-up Form and Admin Dashboard projects. Share: 'Intermediate HTML & CSS complete — accessible forms, CSS Grid layouts, and responsive design.'",
+      "qualificationChecklist": [
+        "Proficient with CSS custom properties (variables), relative units (rem/em/ch), and advanced selectors.",
+        "Mastered 2D grid layouts using CSS Grid, template areas, auto-fit/auto-fill, and alignment.",
+        "Able to construct accessible HTML forms with client-side validation, labels, and error handling.",
+        "Experienced with SVGs, semantic tables, and scalable modular CSS architectures."
+      ]
+    },
+    {
+      "id": "javascript",
+      "number": "03",
+      "title": "JavaScript",
+      "eyebrow": "Think in code",
+      "description": "Factory functions, closures, OOP, ES6 modules, Webpack, async/await, APIs, testing with Jest, and CS data structures. Follows the TOP JavaScript course.",
+      "color": "violet",
+      "letterToYourself": "This is where programming gets real. You'll build Tic-Tac-Toe, a Restaurant Page, a Todo List, and a Weather App. The jump from 'I can follow a tutorial' to 'I can build this myself' happens here. Embrace the struggle.",
+      "shareYourWork": "Showcase Tic-Tac-Toe, Restaurant Page, Todo List, Weather App, and Knights Travails on GitHub with live demos. LinkedIn: 'JavaScript course complete — design patterns, async programming, testing, and data structures.'",
+      "qualificationChecklist": [
+        "Deep understanding of closures, prototypes, factory functions, and ES6 classes.",
+        "Comfortable with asynchronous programming: Promises, async/await, and Fetch API.",
+        "Proficient in modular JavaScript bundling with Webpack/Vite and modern toolchains.",
+        "Experienced in Test-Driven Development (TDD) using Jest or Vitest with mock implementations.",
+        "Knowledgeable in core DSA: Big-O analysis, recursion, linked lists, trees, and BFS/DFS graph traversals."
+      ]
+    },
+    {
+      "id": "advanced-html-css",
+      "number": "04",
+      "title": "Advanced HTML & CSS",
+      "eyebrow": "Polish the interface",
+      "description": "Animations, transitions, accessibility, responsive design, and a final Homepage Clone project. Follows TOP Advanced HTML & CSS.",
+      "color": "coral",
+      "letterToYourself": "Accessibility is not an afterthought — it's a craft. Animations should serve the user, not decorate the developer's ego. This phase teaches you to build for everyone.",
+      "shareYourWork": "Deploy your Homepage Clone tested across breakpoints. Share: 'Advanced HTML & CSS — animations, accessibility, and pixel-perfect responsive design.'",
+      "qualificationChecklist": [
+        "Proficient in CSS transitions, transforms, and complex keyframe animations with hardware acceleration.",
+        "Strong grasp of WCAG accessibility standards, ARIA roles, keyboard navigation, and screen-reader testing.",
+        "Expertise in mobile-first responsive design, media queries, and responsive picture/srcset elements."
+      ]
+    },
+    {
+      "id": "fullstack-open",
+      "number": "05",
+      "title": "Full Stack Open",
+      "eyebrow": "Build complete products",
+      "description": "React, Node.js/Express, MongoDB, authentication, testing, Redux, React Query, GraphQL, TypeScript, CI/CD, Docker, and PostgreSQL. Covers Full Stack Open Parts 1–13.",
+      "color": "blue",
+      "letterToYourself": "You now have front-end fundamentals. This phase connects the frontend to real backends, databases, and deployment. Start your daily LeetCode practice (NeetCode 150 / Blind 75) alongside this phase — 30-45 minutes per day.",
+      "shareYourWork": "Deploy Phonebook, Blog List, and Patientor. Set up CI/CD and Docker. Share: 'Full Stack Open complete — React, Node.js, TypeScript, CI/CD, Docker, and PostgreSQL.'",
+      "qualificationChecklist": [
+        "Experienced in building modern React applications using hooks, state management, and props.",
+        "Able to build RESTful APIs with Node.js and Express with robust input validation and middleware.",
+        "Proficient in relational (PostgreSQL) and document (MongoDB) databases and migrations.",
+        "Experienced in JWT authentication, full-stack testing (Supertest, Playwright), TypeScript, and CI/CD pipelines."
+      ]
+    },
+    {
+      "id": "backend",
+      "number": "06",
+      "title": "Backend systems",
+      "eyebrow": "Operate under reality",
+      "description": "Linux, networking, data stores, distributed systems, microservices, messaging, Kubernetes, cloud, observability, security, and testing strategy. Follows Backend Mastery (seefun.dev).",
+      "color": "emerald",
+      "letterToYourself": "Backend engineering is where you learn that 'it works on my machine' is not a deployment strategy. Every lab simulates a real failure scenario. Document your thinking, not just your code.",
+      "shareYourWork": "Document your event-driven system with a system design diagram. Write a postmortem for a simulated incident. Share: 'Backend Systems — distributed systems, Kafka, Kubernetes, observability, and security.'",
+      "qualificationChecklist": [
+        "Solid understanding of Linux processes, networking (DNS, TCP, TLS, HTTP), and Docker containerization.",
+        "Proficient in SQL query optimization, transactions, indexing, and connection pooling.",
+        "Experience with caching patterns (Redis), message queues (RabbitMQ/Kafka), and event-driven architectures.",
+        "Familiar with distributed systems principles, microservices, load balancing, and observability (metrics/traces/logs)."
+      ]
+    },
+    {
+      "id": "applied-ai",
+      "number": "07",
+      "title": "Applied ML & AI systems",
+      "eyebrow": "Ship intelligent software",
+      "description": "Python, math, supervised/unsupervised ML, deep learning, LLM APIs, RAG, agents, MLOps, and a full capstone. Follows the Kidus Applied AI roadmap.",
+      "color": "rose",
+      "letterToYourself": "AI is not magic — it's engineering with uncertainty. You'll build from the ground up: Python tooling, math intuition, classical ML, deep learning, and LLM-powered applications. Treat every model as a hypothesis, not an answer.",
+      "shareYourWork": "Publish your capstone: problem statement, data pipeline, model evaluation, deployment, and monitoring dashboard. Share: 'Applied AI capstone — from data to production with evaluation, monitoring, and a live demo.'",
+      "qualificationChecklist": [
+        "Proficient in the Python scientific stack: NumPy vectorized operations, Pandas, and Matplotlib/Seaborn.",
+        "Strong foundation in ML math: Linear algebra, multivariable calculus, probability, and gradient descent.",
+        "Experience training & evaluating classical ML (scikit-learn) and neural networks (PyTorch).",
+        "Hands-on experience building LLM pipelines, RAG systems, vector embeddings, AI agents, and deploying models to production."
+      ]
+    }
+  ],
+  "SE": [
+    {
+      "id": "web-how-it-works",
+      "phaseId": "foundations",
+      "sequence": 1,
+      "title": "How the web works",
+      "category": "Introduction",
+      "objective": "Trace a request from browser to server and back so every later abstraction is grounded in the real system.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/foundations-how-does-the-web-work",
+      "resourceDescription": "Start with TOP Foundations — 'How Does the Web Work?' through 'Installation Overview'.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/erEgovG9WBs",
+      "effortHours": 8,
+      "prerequisites": [],
+      "mastery": {
+        "explain": "Explain the web request lifecycle and its main trade-offs without notes.",
+        "build": "Build a request-lifecycle diagram from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a request-lifecycle diagram, diagnose it, and document the fix."
+      },
+      "labOutcome": "A one-page request-lifecycle map and a small static site served locally.",
+      "checklist": [
+        "Complete TOP: How Does the Web Work, Installation Overview",
+        "Draw DNS → TCP → HTTP → Server → Response diagram",
+        "Inspect a request in browser developer tools",
+        "Set up VS Code, terminal, and browser"
+      ],
+      "resources": [
+        {
+          "title": "TOP — How Does the Web Work?",
+          "url": "https://www.theodinproject.com/lessons/foundations-how-does-the-web-work",
+          "kind": "curriculum"
+        },
+        {
+          "title": "MDN — How the Web Works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "kind": "documentation"
+        }
+      ],
+      "secondaryResources": [
+        {
+          "title": "How DNS Works (comic)",
+          "url": "https://howdns.works/",
+          "kind": "interactive"
+        }
+      ]
+    },
+    {
+      "id": "git-command-line",
+      "phaseId": "foundations",
+      "sequence": 2,
+      "title": "Git & command line",
+      "category": "Git & Command Line",
+      "objective": "Navigate the terminal and create meaningful Git history with branches, merges, and conflict resolution.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/foundations-command-line-basics",
+      "resourceDescription": "Complete TOP: Command Line Basics, Introduction to Git, Git Basics. Practice with Learn Git Branching.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/RGOj5yH7evk",
+      "effortHours": 16,
+      "prerequisites": [
+        "web-how-it-works"
+      ],
+      "mastery": {
+        "explain": "Explain Git branching and CLI navigation and its main trade-offs without notes.",
+        "build": "Build a repo with feature branches and resolved merge conflicts from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a repo with feature branches and resolved merge conflicts, diagnose it, and document the fix."
+      },
+      "labOutcome": "A clean repo with README, feature branches, meaningful commits, and a documented merge-conflict recovery.",
+      "checklist": [
+        "Complete TOP: Command Line Basics, Introduction to Git, Git Basics",
+        "Complete Learn Git Branching (Main + Remote sections)",
+        "Create a repo with feature branches and meaningful commits",
+        "Resolve a merge conflict intentionally",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Command Line Basics",
+          "url": "https://www.theodinproject.com/lessons/foundations-command-line-basics",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Git Basics",
+          "url": "https://www.theodinproject.com/lessons/foundations-git-basics",
+          "kind": "curriculum"
+        }
+      ],
+      "secondaryResources": [
+        {
+          "title": "Learn Git Branching",
+          "url": "https://learngitbranching.js.org/",
+          "kind": "interactive"
+        }
+      ]
+    },
+    {
+      "id": "html-foundations",
+      "phaseId": "foundations",
+      "sequence": 3,
+      "title": "HTML foundations",
+      "category": "HTML Basics",
+      "objective": "Create document structure that communicates meaning to browsers, people, and assistive technologies. Build the Recipes project.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/foundations-introduction-to-html-and-css",
+      "resourceDescription": "Complete all TOP HTML Foundations from 'Intro to HTML and CSS' through 'Project: Recipes'.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/G3e-cpL7ofc",
+      "effortHours": 14,
+      "prerequisites": [
+        "git-command-line"
+      ],
+      "mastery": {
+        "explain": "Explain semantic HTML structure and its main trade-offs without notes.",
+        "build": "Build the Recipes project from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Recipes project, diagnose it, and document the fix."
+      },
+      "labOutcome": "The Odin Project Recipes — a multi-page semantic HTML site.",
+      "checklist": [
+        "Complete TOP: Intro to HTML/CSS through Working with Text",
+        "Complete TOP: Lists, Links & Images, Commit Messages",
+        "Build and deploy the Recipes project",
+        "Validate HTML with the W3C validator",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — HTML Foundations",
+          "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-html-and-css",
+          "kind": "curriculum"
+        },
+        {
+          "title": "MDN — HTML",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "kind": "documentation"
+        }
+      ],
+      "portfolioMilestone": "Recipes"
+    },
+    {
+      "id": "css-foundations-flexbox",
+      "phaseId": "foundations",
+      "sequence": 4,
+      "title": "CSS foundations & Flexbox",
+      "category": "CSS Basics & Flexbox",
+      "objective": "Use the box model, typography, and Flexbox to build the Landing Page project.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/foundations-intro-to-css",
+      "resourceDescription": "Complete TOP CSS Foundations and the Flexbox section. Use Flexbox Froggy. Build the Landing Page.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/phWxA89Dy94",
+      "effortHours": 22,
+      "prerequisites": [
+        "html-foundations"
+      ],
+      "mastery": {
+        "explain": "Explain CSS Flexbox and the box model and its main trade-offs without notes.",
+        "build": "Build the Landing Page project from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Landing Page project, diagnose it, and document the fix."
+      },
+      "labOutcome": "The Odin Project Landing Page — a responsive page using Flexbox.",
+      "checklist": [
+        "Complete TOP CSS Foundations: Intro through The Cascade",
+        "Complete TOP CSS Foundations: Box Model, Block & Inline",
+        "Complete TOP Flexbox: Intro through Alignment",
+        "Complete Flexbox Froggy (all 24 levels)",
+        "Build and deploy the Landing Page",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — CSS Foundations",
+          "url": "https://www.theodinproject.com/lessons/foundations-intro-to-css",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Flexbox",
+          "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-flexbox",
+          "kind": "curriculum"
+        }
+      ],
+      "secondaryResources": [
+        {
+          "title": "Flexbox Froggy",
+          "url": "https://flexboxfroggy.com/",
+          "kind": "interactive"
+        },
+        {
+          "title": "CSS-Tricks Flexbox Guide",
+          "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
+          "kind": "cheatsheet"
+        }
+      ],
+      "portfolioMilestone": "Landing Page"
+    },
+    {
+      "id": "javascript-basics",
+      "phaseId": "foundations",
+      "sequence": 5,
+      "title": "JavaScript basics",
+      "category": "JavaScript Basics",
+      "objective": "Build fluency with values, functions, DOM manipulation, and events. Build Rock Paper Scissors, Etch-a-Sketch, and Calculator.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/foundations-fundamentals-part-1",
+      "resourceDescription": "Complete all TOP JS Basics from Fundamentals Part 1 through the Calculator project.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/EfAl9bwzVZk",
+      "effortHours": 50,
+      "prerequisites": [
+        "css-foundations-flexbox"
+      ],
+      "mastery": {
+        "explain": "Explain JavaScript fundamentals and DOM manipulation and its main trade-offs without notes.",
+        "build": "Build the Calculator project from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Calculator project, diagnose it, and document the fix."
+      },
+      "labOutcome": "Rock Paper Scissors, Etch-a-Sketch, and Calculator — interactive browser applications.",
+      "checklist": [
+        "Complete TOP JS Basics: Fundamentals Parts 1–5",
+        "Complete TOP: Problem Solving, Understanding Errors, Clean Code",
+        "Build Rock Paper Scissors (console-based, then UI)",
+        "Build Etch-a-Sketch with DOM manipulation",
+        "Complete TOP: DOM Manipulation and Events",
+        "Build the Calculator project",
+        "Push all projects to GitHub with live demos"
+      ],
+      "resources": [
+        {
+          "title": "TOP — JavaScript Fundamentals",
+          "url": "https://www.theodinproject.com/lessons/foundations-fundamentals-part-1",
+          "kind": "curriculum"
+        },
+        {
+          "title": "JavaScript.info",
+          "url": "https://javascript.info/",
+          "kind": "reference"
+        }
+      ],
+      "portfolioMilestone": "Rock Paper Scissors, Etch-a-Sketch, Calculator"
+    }
+  ],
+  "jE": [
+    {
+      "id": "intermediate-html",
+      "phaseId": "intermediate-html-css",
+      "sequence": 6,
+      "title": "Intermediate HTML concepts",
+      "category": "Intermediate HTML",
+      "objective": "Deepen HTML knowledge with tables, semantic elements, SVGs, and Emmet shortcuts.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction",
+      "resourceDescription": "Complete TOP Intermediate HTML: Introduction, Emmet, SVG, Tables.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/kX3TfdUqpuU",
+      "effortHours": 10,
+      "prerequisites": [
+        "javascript-basics"
+      ],
+      "mastery": {
+        "explain": "Explain intermediate HTML elements and SVG and its main trade-offs without notes.",
+        "build": "Build a document using tables, SVG, and proper semantics from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a document using tables, SVG, and proper semantics, diagnose it, and document the fix."
+      },
+      "labOutcome": "A content-rich document using advanced HTML features.",
+      "checklist": [
+        "Complete TOP Intermediate HTML: Introduction, Emmet, SVG, Tables",
+        "Practice Emmet shortcuts in your editor",
+        "Create an inline SVG illustration"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Intermediate HTML",
+          "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction",
+          "kind": "curriculum"
+        }
+      ]
+    },
+    {
+      "id": "intermediate-css",
+      "phaseId": "intermediate-html-css",
+      "sequence": 7,
+      "title": "Intermediate CSS concepts",
+      "category": "Intermediate CSS",
+      "objective": "Master default styles, CSS units, custom properties, advanced selectors, positioning, and CSS functions.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-default-styles",
+      "resourceDescription": "Complete TOP: Default Styles through CSS Functions. Use CSS Diner for selector practice.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/l1mER1bV0N0",
+      "effortHours": 14,
+      "prerequisites": [
+        "intermediate-html"
+      ],
+      "mastery": {
+        "explain": "Explain CSS custom properties and advanced selectors and its main trade-offs without notes.",
+        "build": "Build a page using custom properties and complex selectors from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a page using custom properties and complex selectors, diagnose it, and document the fix."
+      },
+      "labOutcome": "A styled page demonstrating custom properties, relative units, and advanced selectors.",
+      "checklist": [
+        "Complete TOP: Default Styles, CSS Units, More Text Styles",
+        "Complete TOP: Advanced Selectors, Positioning, CSS Functions",
+        "Complete CSS Diner (all 32 levels)",
+        "Refactor an earlier project to use CSS custom properties"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Default Styles",
+          "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-default-styles",
+          "kind": "curriculum"
+        }
+      ],
+      "secondaryResources": [
+        {
+          "title": "CSS Diner (Selector Game)",
+          "url": "https://flukeout.github.io/",
+          "kind": "interactive"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "phaseId": "intermediate-html-css",
+      "sequence": 8,
+      "title": "Forms",
+      "category": "Forms",
+      "objective": "Build accessible, validated forms. Build the Sign-up Form project.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-form-basics",
+      "resourceDescription": "Complete TOP: Form Basics, Form Validation, and the Sign-up Form project.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/fNcJuPIZ2WE",
+      "effortHours": 14,
+      "prerequisites": [
+        "intermediate-css"
+      ],
+      "mastery": {
+        "explain": "Explain HTML forms and validation and its main trade-offs without notes.",
+        "build": "Build the Sign-up Form project from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Sign-up Form project, diagnose it, and document the fix."
+      },
+      "labOutcome": "The Sign-up Form project — a styled, validated form with accessible labels.",
+      "checklist": [
+        "Complete TOP: Form Basics, Form Validation",
+        "Build and deploy the Sign-up Form project",
+        "Test form with keyboard-only navigation",
+        "Add client-side validation with error messages",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Form Basics",
+          "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-form-basics",
+          "kind": "curriculum"
+        },
+        {
+          "title": "MDN — Web Forms",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/Forms",
+          "kind": "documentation"
+        }
+      ],
+      "portfolioMilestone": "Sign-up Form"
+    },
+    {
+      "id": "grid",
+      "phaseId": "intermediate-html-css",
+      "sequence": 9,
+      "title": "CSS Grid",
+      "category": "Grid",
+      "objective": "Use CSS Grid for two-dimensional layouts. Build the Admin Dashboard project.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction-to-grid",
+      "resourceDescription": "Complete TOP Grid section. Use Grid Garden. Build the Admin Dashboard.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/rg7Fvvl3taU",
+      "effortHours": 18,
+      "prerequisites": [
+        "forms"
+      ],
+      "mastery": {
+        "explain": "Explain CSS Grid layouts and its main trade-offs without notes.",
+        "build": "Build the Admin Dashboard with Grid from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Admin Dashboard with Grid, diagnose it, and document the fix."
+      },
+      "labOutcome": "The Admin Dashboard — a multi-panel layout using CSS Grid.",
+      "checklist": [
+        "Complete TOP Grid: Introduction, Creating, Positioning, Advanced",
+        "Complete Grid Garden (all levels)",
+        "Build and deploy the Admin Dashboard project",
+        "Push to GitHub with live demo"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Introduction to Grid",
+          "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction-to-grid",
+          "kind": "curriculum"
+        },
+        {
+          "title": "CSS-Tricks Grid Guide",
+          "url": "https://css-tricks.com/snippets/css/complete-guide-grid/",
+          "kind": "reference"
+        }
+      ],
+      "secondaryResources": [
+        {
+          "title": "Grid Garden",
+          "url": "https://cssgridgarden.com/",
+          "kind": "interactive"
+        }
+      ],
+      "portfolioMilestone": "Admin Dashboard"
+    }
+  ],
+  "OE": [
+    {
+      "id": "js-introduction",
+      "phaseId": "javascript",
+      "sequence": 10,
+      "title": "Introduction",
+      "category": "JS Orientation",
+      "objective": "Understand the JavaScript course scope, workflow expectations, local environment setup, and problem-solving strategies.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-javascript-how-this-course-will-work",
+      "firstTopicTitle": "Start Here: How This Course Will Work",
+      "scopeNote": "Note: Read and complete all sub-topics starting from 'How This Course Will Work' through the development workflow setup.",
+      "resourceDescription": "Complete TOP: Introduction to the JavaScript Course and review course prerequisites.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/W6NZfCO5SIk",
+      "effortHours": 2,
+      "prerequisites": [
+        "grid"
+      ],
+      "mastery": {
+        "explain": "Explain JavaScript course setup and core concepts and its main trade-offs without notes.",
+        "build": "Build a configured development environment from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a configured development environment, diagnose it, and document the fix."
+      },
+      "labOutcome": "A configured modern JavaScript workspace with Node.js, Git, and editor tooling.",
+      "checklist": [
+        "Read TOP: Introduction to the JavaScript Course",
+        "Review course expectations, prerequisite knowledge, and Discord community",
+        "Verify local Node.js, pnpm/npm, and Git environment"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Introduction to JavaScript",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-introduction",
+          "kind": "curriculum"
+        },
+        {
+          "title": "MDN — JavaScript Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+          "kind": "documentation"
+        }
+      ]
+    },
+    {
+      "id": "js-organizing-code",
+      "phaseId": "javascript",
+      "sequence": 11,
+      "title": "Organizing Your JavaScript Code",
+      "category": "Architecture & Modules",
+      "objective": "Master objects, constructors, prototypes, factory functions, closures, classes, ES6 modules, and Webpack. Build Tic Tac Toe, Restaurant Page, and Todo List.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-javascript-objects-and-object-constructors",
+      "firstTopicTitle": "Start Here: Organizing Code with Objects",
+      "scopeNote": "Note: Read and complete all sub-topics starting from 'Objects and Object Constructors' through Project: Todo List.",
+      "resourceDescription": "Complete TOP: Objects and Object Constructors, Factory Functions & Module Pattern, Webpack, OOP Principles, and Project: Todo List.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/PFmuCDHHpwk",
+      "effortHours": 40,
+      "prerequisites": [
+        "js-introduction"
+      ],
+      "mastery": {
+        "explain": "Explain factory functions, modules, classes, and Webpack bundling and its main trade-offs without notes.",
+        "build": "Build Tic Tac Toe, Restaurant Page, and Todo List from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in Tic Tac Toe, Restaurant Page, and Todo List, diagnose it, and document the fix."
+      },
+      "labOutcome": "Three modular applications: Tic Tac Toe (module pattern), Restaurant Page (Webpack), and Todo List (localStorage/OOP).",
+      "checklist": [
+        "Complete TOP: Objects and Object Constructors, Prototypal Inheritance",
+        "Complete TOP: Factory Functions and the Module Pattern",
+        "Build Project: Tic Tac Toe with clean module separation",
+        "Complete TOP: ES6 Modules and Webpack Configuration",
+        "Build Project: Restaurant Page using Webpack dynamic DOM rendering",
+        "Complete TOP: OOP Principles & ES6 Classes",
+        "Build Project: Todo List with project categories and localStorage persistence",
+        "Deploy all 3 projects with live demo links on GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Objects & Object Constructors",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-objects-and-object-constructors",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Factory Functions & Module Pattern",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-factory-functions-and-the-module-pattern",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Webpack",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-webpack",
+          "kind": "curriculum"
+        },
+        {
+          "title": "JavaScript.info — Closure",
+          "url": "https://javascript.info/closure",
+          "kind": "reference"
+        }
+      ],
+      "portfolioMilestone": "Tic Tac Toe, Restaurant Page, Todo List"
+    },
+    {
+      "id": "js-real-world",
+      "phaseId": "javascript",
+      "sequence": 12,
+      "title": "JavaScript in the Real World",
+      "category": "Tooling & Quality",
+      "objective": "Adopt industry-standard development tooling: linting with ESLint, code formatting with Prettier, and client-side form validation.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-javascript-linting",
+      "firstTopicTitle": "Start Here: Linting",
+      "scopeNote": "Note: Read and complete all sub-topics starting from 'Linting' through 'Form Validation with JavaScript'.",
+      "resourceDescription": "Complete TOP: Linting, Dynamic User Interface Interactions, and Form Validation with JavaScript.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/2ZphE5HcQPQ",
+      "effortHours": 6,
+      "prerequisites": [
+        "js-organizing-code"
+      ],
+      "mastery": {
+        "explain": "Explain ESLint configuration and client-side form validation and its main trade-offs without notes.",
+        "build": "Build a form with customized constraint validation from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a form with customized constraint validation, diagnose it, and document the fix."
+      },
+      "labOutcome": "A project template with automated linting and interactive HTML5 + JS form constraint validation.",
+      "checklist": [
+        "Complete TOP: Linting with ESLint and Prettier integration",
+        "Complete TOP: Dynamic User Interface Interactions (dropdowns, mobile menus, image carousels)",
+        "Complete TOP: Form Validation using the Constraint Validation API",
+        "Implement client-side validation on an interactive multi-field form"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Linting",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-linting",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Form Validation",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-form-validation-with-javascript",
+          "kind": "curriculum"
+        },
+        {
+          "title": "MDN — Client-side form validation",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation",
+          "kind": "documentation"
+        }
+      ]
+    },
+    {
+      "id": "js-async-apis",
+      "phaseId": "javascript",
+      "sequence": 13,
+      "title": "Asynchronous JavaScript and APIs",
+      "category": "Async & APIs",
+      "objective": "Master promises, async/await, JSON, and the Fetch API to communicate with remote services. Build the Weather App.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-javascript-asynchronous-code",
+      "firstTopicTitle": "Start Here: Asynchronous Code",
+      "scopeNote": "Note: Read and complete all sub-topics starting from 'Asynchronous Code' through Project: Weather App.",
+      "resourceDescription": "Complete TOP: Asynchronous Code, Working with APIs, and Project: Weather App.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/PoRJizFvM7s",
+      "effortHours": 15,
+      "prerequisites": [
+        "js-real-world"
+      ],
+      "mastery": {
+        "explain": "Explain async/await and API consumption and its main trade-offs without notes.",
+        "build": "Build the Weather App with loading and error states from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Weather App with loading and error states, diagnose it, and document the fix."
+      },
+      "labOutcome": "Weather App — a live weather forecast application handling loading states, API keys, and error recovery.",
+      "checklist": [
+        "Complete TOP: JSON and Working with APIs",
+        "Complete TOP: Asynchronous Code, Promises, and Async/Await",
+        "Build Project: Weather App with a live weather API",
+        "Handle network latency, loading spinners, and invalid location error states",
+        "Deploy Weather App to GitHub Pages with live demo"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Asynchronous Code",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-asynchronous-code",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Working with APIs",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-working-with-apis",
+          "kind": "curriculum"
+        },
+        {
+          "title": "JavaScript.info — Async/Await",
+          "url": "https://javascript.info/async-await",
+          "kind": "reference"
+        }
+      ],
+      "portfolioMilestone": "Weather App"
+    },
+    {
+      "id": "js-testing",
+      "phaseId": "javascript",
+      "sequence": 14,
+      "title": "Testing JavaScript",
+      "category": "Testing & TDD",
+      "objective": "Write robust unit tests using Jest and apply Test-Driven Development (TDD) principles to JavaScript code.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-javascript-testing-basics",
+      "firstTopicTitle": "Start Here: Testing Basics",
+      "scopeNote": "Note: Read and complete all sub-topics starting from 'Testing Basics' through 'Testing Practice'.",
+      "resourceDescription": "Complete TOP: Testing Basics, Testing Practice with Jest.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/FgnxcUQ5vho",
+      "effortHours": 10,
+      "prerequisites": [
+        "js-async-apis"
+      ],
+      "mastery": {
+        "explain": "Explain unit testing with Jest and TDD and its main trade-offs without notes.",
+        "build": "Build a test suite for pure utility functions from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a test suite for pure utility functions, diagnose it, and document the fix."
+      },
+      "labOutcome": "A tested JavaScript library and utility suite developed using pure Test-Driven Development.",
+      "checklist": [
+        "Complete TOP: Testing Basics with Jest",
+        "Complete TOP: Testing Practice (capitalize, reverseString, calculator, caesarCipher, analyzeArray)",
+        "Practice red-green-refactor cycle with 100% branch coverage",
+        "Set up automated Jest testing in GitHub Actions"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Testing Basics",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-basics",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Testing Practice",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice",
+          "kind": "curriculum"
+        },
+        {
+          "title": "Jest Docs",
+          "url": "https://jestjs.io/docs/getting-started",
+          "kind": "documentation"
+        }
+      ]
+    },
+    {
+      "id": "js-computer-science",
+      "phaseId": "javascript",
+      "sequence": 15,
+      "title": "A Bit of Computer Science (DSA)",
+      "category": "Computer Science & Algorithms",
+      "objective": "Master recursion, time and space complexity (Big-O), linked lists, hash maps, binary search trees, and graph algorithms. Projects: Knights Travails, HashMaps.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/javascript-a-very-brief-intro-to-cs",
+      "firstTopicTitle": "Start Here: A Very Brief Intro to CS",
+      "scopeNote": "Note: Read and complete all sub-topics starting from 'A Very Brief Intro to CS' through Project: Knights Travails.",
+      "resourceDescription": "Complete TOP: Recursive Methods, Time Complexity, Linked Lists, HashMap, Binary Search Trees, and Project: Knights Travails.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/8hly31xKli0",
+      "effortHours": 35,
+      "prerequisites": [
+        "js-testing"
+      ],
+      "mastery": {
+        "explain": "Explain recursion, Big-O, data structures, and BFS graph traversal and its main trade-offs without notes.",
+        "build": "Build Knights Travails and HashMap implementations from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in Knights Travails and HashMap implementations, diagnose it, and document the fix."
+      },
+      "labOutcome": "Custom implementations of LinkedList, HashMap, Balanced BST, and Knights Travails shortest-path BFS solver.",
+      "checklist": [
+        "Complete TOP: Recursive Methods and Project: Fibonacci & Merge Sort",
+        "Complete TOP: Time and Space Complexity (Big-O analysis)",
+        "Complete TOP: Linked Lists and Hash Maps data structures",
+        "Complete TOP: Binary Search Trees with insertion, deletion, and tree traversals",
+        "Build Project: Knights Travails finding shortest knight path on an 8x8 chessboard using BFS",
+        "Push all algorithms and data structure tests to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Recursive Methods",
+          "url": "https://www.theodinproject.com/lessons/javascript-recursive-methods",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Linked Lists",
+          "url": "https://www.theodinproject.com/lessons/javascript-linked-lists",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TOP — Binary Search Trees",
+          "url": "https://www.theodinproject.com/lessons/javascript-binary-search-trees",
+          "kind": "curriculum"
+        },
+        {
+          "title": "Visualgo — Algorithm Visualizations",
+          "url": "https://visualgo.net/en",
+          "kind": "reference"
+        }
+      ],
+      "portfolioMilestone": "Knights Travails, HashMaps"
+    },
+    {
+      "id": "js-intermediate-git",
+      "phaseId": "javascript",
+      "sequence": 16,
+      "title": "Intermediate Git",
+      "category": "Git & Version Control",
+      "objective": "Level up Git skills with interactive rebasing, merge vs. rebase strategies, stash, cherry-picking, and reflog.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-javascript-a-deeper-look-at-git",
+      "firstTopicTitle": "Start Here: A Deeper Look at Git",
+      "scopeNote": "Note: Read and complete all sub-topics starting from 'A Deeper Look at Git' through rebase conflict resolution.",
+      "resourceDescription": "Complete TOP: A Deeper Look at Git and practice rebase-oriented branching workflows.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/RGOj5yH7evk",
+      "effortHours": 5,
+      "prerequisites": [
+        "js-computer-science"
+      ],
+      "mastery": {
+        "explain": "Explain interactive rebase, cherry-pick, and Git workflow strategies and its main trade-offs without notes.",
+        "build": "Build a repo with a cleaned linear commit history from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a repo with a cleaned linear commit history, diagnose it, and document the fix."
+      },
+      "labOutcome": "A clean Git repository history demonstrating linear rebase workflow and interactive history rewriting.",
+      "checklist": [
+        "Complete TOP: A Deeper Look at Git (Merge vs Rebase, Rebasing interactive)",
+        "Practice `git rebase -i`, `git cherry-pick`, and `git stash`",
+        "Simulate and resolve complex rebase conflicts"
+      ],
+      "resources": [
+        {
+          "title": "TOP — A Deeper Look at Git",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-a-deeper-look-at-git",
+          "kind": "curriculum"
+        }
+      ],
+      "secondaryResources": [
+        {
+          "title": "Learn Git Branching",
+          "url": "https://learngitbranching.js.org/",
+          "kind": "interactive"
+        }
+      ]
+    },
+    {
+      "id": "js-finishing-up",
+      "phaseId": "javascript",
+      "sequence": 17,
+      "title": "Finishing Up with JavaScript",
+      "category": "Capstone Project",
+      "objective": "Synthesize everything: OOP, TDD with Jest, Webpack, modules, and AI logic to build the full Battleship game. Project: Battleship.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-javascript-battleship",
+      "firstTopicTitle": "Start Here: Project: Battleship",
+      "scopeNote": "Note: Read and complete the entire capstone guide and implementation steps for Project: Battleship.",
+      "resourceDescription": "Complete TOP: Project Battleship — applying TDD, OOP, and modular frontend engineering.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/IZGNcSuwBZs",
+      "effortHours": 20,
+      "prerequisites": [
+        "js-intermediate-git"
+      ],
+      "mastery": {
+        "explain": "Explain full TDD application development with Jest and OOP and its main trade-offs without notes.",
+        "build": "Build the Battleship game from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Battleship game, diagnose it, and document the fix."
+      },
+      "labOutcome": "Battleship game — complete TDD architecture, clean DOM rendering, drag-and-drop ship placement, and smart computer AI.",
+      "checklist": [
+        "Build Ship, Gameboard, and Player classes using TDD",
+        "Implement computer player with random and adjacent-hunt AI logic",
+        "Create clean DOM controller with modular CSS and Webpack",
+        "Add drag-and-drop ship placement and turn-based animations",
+        "Deploy live Battleship game with automated test suite on GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Project: Battleship",
+          "url": "https://www.theodinproject.com/lessons/node-path-javascript-battleship",
+          "kind": "curriculum"
+        }
+      ],
+      "portfolioMilestone": "Battleship"
+    }
+  ],
+  "CE": [
+    {
+      "id": "animations-transitions",
+      "phaseId": "advanced-html-css",
+      "sequence": 18,
+      "title": "Animations & transitions",
+      "category": "CSS Motion",
+      "objective": "Use CSS transitions, transforms, and keyframe animations for polished interactions.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-transforms",
+      "resourceDescription": "Complete TOP: Transforms, Transitions, Keyframes.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/YszONjKpgg4",
+      "effortHours": 10,
+      "prerequisites": [
+        "js-finishing-up"
+      ],
+      "mastery": {
+        "explain": "Explain CSS animations and transitions and its main trade-offs without notes.",
+        "build": "Build a page with micro-animations from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a page with micro-animations, diagnose it, and document the fix."
+      },
+      "labOutcome": "A component library with documented animations and transitions.",
+      "checklist": [
+        "Complete TOP: Transforms, Transitions, Keyframes",
+        "Create 5 reusable CSS animations",
+        "Add micro-animations to a previous project"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Transforms",
+          "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-transforms",
+          "kind": "curriculum"
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "phaseId": "advanced-html-css",
+      "sequence": 17,
+      "title": "Accessibility",
+      "category": "Accessibility",
+      "objective": "Build accessible interfaces with ARIA, keyboard navigation, and screen reader testing.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-web-accessibility",
+      "resourceDescription": "Complete TOP: Web Accessibility through Meaningful Text.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/e2nkq3h1P68",
+      "effortHours": 12,
+      "prerequisites": [
+        "animations-transitions"
+      ],
+      "mastery": {
+        "explain": "Explain web accessibility and ARIA and its main trade-offs without notes.",
+        "build": "Build an accessible page passing WAVE tests from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in an accessible page passing WAVE tests, diagnose it, and document the fix."
+      },
+      "labOutcome": "An accessibility audit and fix pass on an existing project.",
+      "checklist": [
+        "Complete TOP: Web Accessibility through Meaningful Text",
+        "Audit a project with WAVE tool",
+        "Fix all critical accessibility issues",
+        "Test keyboard-only navigation end-to-end"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Web Accessibility",
+          "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-web-accessibility",
+          "kind": "curriculum"
+        },
+        {
+          "title": "WAI Fundamentals",
+          "url": "https://www.w3.org/WAI/fundamentals/",
+          "kind": "documentation"
+        }
+      ]
+    },
+    {
+      "id": "responsive-design",
+      "phaseId": "advanced-html-css",
+      "sequence": 18,
+      "title": "Responsive design",
+      "category": "Responsive Design",
+      "objective": "Build fully responsive layouts. Build the Homepage Clone project.",
+      "primaryUrl": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-responsive-design",
+      "resourceDescription": "Complete TOP: Responsive Design, Natural Responsiveness, Responsive Images, Media Queries. Build the Homepage Clone.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/srvUrASNj0s",
+      "effortHours": 18,
+      "prerequisites": [
+        "accessibility"
+      ],
+      "mastery": {
+        "explain": "Explain responsive design patterns and its main trade-offs without notes.",
+        "build": "Build the Homepage Clone tested across breakpoints from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Homepage Clone tested across breakpoints, diagnose it, and document the fix."
+      },
+      "labOutcome": "A pixel-perfect Homepage Clone at mobile, tablet, and desktop widths.",
+      "checklist": [
+        "Complete TOP: Responsive Design through Media Queries",
+        "Build the Homepage Clone project",
+        "Test at 320px, 768px, and 1200px+ breakpoints",
+        "No horizontal scrolling at any breakpoint",
+        "Deploy with a live URL",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "TOP — Responsive Design",
+          "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-responsive-design",
+          "kind": "curriculum"
+        }
+      ],
+      "portfolioMilestone": "Homepage Clone"
+    }
+  ],
+  "EE": [
+    {
+      "id": "fso-react-basics",
+      "phaseId": "fullstack-open",
+      "sequence": 19,
+      "title": "React foundations (FSO Part 1)",
+      "category": "React",
+      "objective": "Use components, props, state, and events in React. Build Unicafe and Anecdotes.",
+      "primaryUrl": "https://fullstackopen.com/en/part1",
+      "resourceDescription": "Work through FSO Part 1: Introduction to React, JavaScript refresher, Component state, Complex state.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/bMknfKXIFA8",
+      "effortHours": 24,
+      "prerequisites": [
+        "responsive-design"
+      ],
+      "mastery": {
+        "explain": "Explain React components, props, and state and its main trade-offs without notes.",
+        "build": "Build the Unicafe and Anecdotes exercises from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Unicafe and Anecdotes exercises, diagnose it, and document the fix."
+      },
+      "labOutcome": "FSO Part 1: Unicafe (feedback tracker) and Anecdotes (voting app).",
+      "checklist": [
+        "Complete FSO Part 1a–1d",
+        "Build Unicafe (feedback + statistics)",
+        "Build Anecdotes (voting with most-voted display)",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 1",
+          "url": "https://fullstackopen.com/en/part1",
+          "kind": "curriculum"
+        },
+        {
+          "title": "React Docs",
+          "url": "https://react.dev/learn",
+          "kind": "documentation"
+        }
+      ],
+      "portfolioMilestone": "Unicafe, Anecdotes"
+    },
+    {
+      "id": "fso-communicating-server",
+      "phaseId": "fullstack-open",
+      "sequence": 20,
+      "title": "Rendering & server communication (FSO Part 2)",
+      "category": "React",
+      "objective": "Render collections, handle forms, and communicate with a backend via HTTP.",
+      "primaryUrl": "https://fullstackopen.com/en/part2",
+      "resourceDescription": "Work through FSO Part 2: Rendering collections, Forms, Getting data from server, Altering data.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/Oe421EPjeBE",
+      "effortHours": 22,
+      "prerequisites": [
+        "fso-react-basics"
+      ],
+      "mastery": {
+        "explain": "Explain React data handling and HTTP and its main trade-offs without notes.",
+        "build": "Build the Phonebook frontend from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Phonebook frontend, diagnose it, and document the fix."
+      },
+      "labOutcome": "FSO Part 2: Countries app and Phonebook frontend.",
+      "checklist": [
+        "Complete FSO Part 2a–2e",
+        "Build the Countries exercise",
+        "Build the Phonebook frontend",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 2",
+          "url": "https://fullstackopen.com/en/part2",
+          "kind": "curriculum"
+        }
+      ]
+    },
+    {
+      "id": "fso-node-express",
+      "phaseId": "fullstack-open",
+      "sequence": 21,
+      "title": "Node.js & Express (FSO Part 3)",
+      "category": "Backend",
+      "objective": "Build a REST API with Express, connect to MongoDB, validate input, and deploy.",
+      "primaryUrl": "https://fullstackopen.com/en/part3",
+      "resourceDescription": "Work through FSO Part 3: Node.js/Express, deploying, MongoDB with Mongoose, validation.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/7CqJlxBYj-M",
+      "effortHours": 26,
+      "prerequisites": [
+        "fso-communicating-server"
+      ],
+      "mastery": {
+        "explain": "Explain Node.js/Express with MongoDB and its main trade-offs without notes.",
+        "build": "Build the Phonebook full-stack app from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Phonebook full-stack app, diagnose it, and document the fix."
+      },
+      "labOutcome": "FSO Phonebook — full-stack CRUD with React, Express, and MongoDB.",
+      "checklist": [
+        "Complete FSO Part 3a–3d",
+        "Build the Phonebook backend with Express + MongoDB",
+        "Deploy to a cloud service",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 3",
+          "url": "https://fullstackopen.com/en/part3",
+          "kind": "curriculum"
+        },
+        {
+          "title": "Express Docs",
+          "url": "https://expressjs.com/",
+          "kind": "documentation"
+        }
+      ],
+      "portfolioMilestone": "Phonebook"
+    },
+    {
+      "id": "fso-testing-auth",
+      "phaseId": "fullstack-open",
+      "sequence": 22,
+      "title": "Testing & authentication (FSO Parts 4–5)",
+      "category": "Auth & Testing",
+      "objective": "Implement JWT auth, test backend with Supertest, test frontend components, and E2E with Playwright.",
+      "primaryUrl": "https://fullstackopen.com/en/part4",
+      "resourceDescription": "Work through FSO Parts 4–5: Backend structure, testing, auth, frontend testing, E2E.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/mbsmsi7l3r4",
+      "effortHours": 36,
+      "prerequisites": [
+        "fso-node-express"
+      ],
+      "mastery": {
+        "explain": "Explain JWT auth and full-stack testing and its main trade-offs without notes.",
+        "build": "Build the Blog List app with auth and tests from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Blog List app with auth and tests, diagnose it, and document the fix."
+      },
+      "labOutcome": "FSO Blog List — authenticated CRUD with backend, frontend, and E2E tests.",
+      "checklist": [
+        "Complete FSO Parts 4a–4d, 5a–5d",
+        "Build Blog List with full CRUD + JWT auth",
+        "Write Supertest backend tests",
+        "Write frontend component tests",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 4",
+          "url": "https://fullstackopen.com/en/part4",
+          "kind": "curriculum"
+        },
+        {
+          "title": "Full Stack Open — Part 5",
+          "url": "https://fullstackopen.com/en/part5",
+          "kind": "curriculum"
+        }
+      ],
+      "portfolioMilestone": "Blog List"
+    },
+    {
+      "id": "fso-state-management",
+      "phaseId": "fullstack-open",
+      "sequence": 23,
+      "title": "Redux & React Query (FSO Part 6)",
+      "category": "State Management",
+      "objective": "Manage complex state with Redux Toolkit and server state with React Query.",
+      "primaryUrl": "https://fullstackopen.com/en/part6",
+      "resourceDescription": "Complete FSO Part 6: Flux, Redux, React Query.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/BBkBsClrRrI",
+      "effortHours": 22,
+      "prerequisites": [
+        "fso-testing-auth"
+      ],
+      "mastery": {
+        "explain": "Explain Redux and React Query and its main trade-offs without notes.",
+        "build": "Build a Redux-managed app with server state caching from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a Redux-managed app with server state caching, diagnose it, and document the fix."
+      },
+      "labOutcome": "Blog List refactored with Redux and React Query.",
+      "checklist": [
+        "Complete FSO Part 6a–6d",
+        "Implement Redux Toolkit for global state",
+        "Implement React Query for server data",
+        "Document when to use each approach"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 6",
+          "url": "https://fullstackopen.com/en/part6",
+          "kind": "curriculum"
+        }
+      ]
+    },
+    {
+      "id": "fso-react-router-hooks",
+      "phaseId": "fullstack-open",
+      "sequence": 24,
+      "title": "React Router & custom hooks (FSO Part 7)",
+      "category": "Advanced React",
+      "objective": "Client-side routing, custom hooks, and styling frameworks.",
+      "primaryUrl": "https://fullstackopen.com/en/part7",
+      "resourceDescription": "Complete FSO Part 7: React Router, custom hooks, CSS frameworks, Webpack.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/Ul3y1LXxzdU",
+      "effortHours": 20,
+      "prerequisites": [
+        "fso-state-management"
+      ],
+      "mastery": {
+        "explain": "Explain React Router and custom hooks and its main trade-offs without notes.",
+        "build": "Build a multi-route app with custom hooks from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a multi-route app with custom hooks, diagnose it, and document the fix."
+      },
+      "labOutcome": "Blog List extended with React Router and custom hooks.",
+      "checklist": [
+        "Complete FSO Part 7a–7d",
+        "Add React Router with multiple views",
+        "Extract 2+ custom hooks",
+        "Implement navigation with active states"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 7",
+          "url": "https://fullstackopen.com/en/part7",
+          "kind": "curriculum"
+        }
+      ]
+    },
+    {
+      "id": "fso-graphql",
+      "phaseId": "fullstack-open",
+      "sequence": 25,
+      "title": "GraphQL (FSO Part 8)",
+      "category": "API Design",
+      "objective": "Build and consume a GraphQL API with Apollo.",
+      "primaryUrl": "https://fullstackopen.com/en/part8",
+      "resourceDescription": "Complete FSO Part 8: GraphQL server, Apollo Client, subscriptions.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/ZQL7tL2S0oQ",
+      "effortHours": 24,
+      "prerequisites": [
+        "fso-react-router-hooks"
+      ],
+      "mastery": {
+        "explain": "Explain GraphQL with Apollo and its main trade-offs without notes.",
+        "build": "Build a GraphQL API with subscriptions from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a GraphQL API with subscriptions, diagnose it, and document the fix."
+      },
+      "labOutcome": "A library app with GraphQL, Apollo Client, and real-time subscriptions.",
+      "checklist": [
+        "Complete FSO Part 8a–8e",
+        "Build a GraphQL server with Apollo Server",
+        "Build a client with Apollo Client",
+        "Implement subscriptions",
+        "Add auth to resolvers"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 8",
+          "url": "https://fullstackopen.com/en/part8",
+          "kind": "curriculum"
+        }
+      ]
+    },
+    {
+      "id": "fso-typescript",
+      "phaseId": "fullstack-open",
+      "sequence": 26,
+      "title": "TypeScript (FSO Part 9)",
+      "category": "Type Safety",
+      "objective": "Use TypeScript to model data and build the Patientor app.",
+      "primaryUrl": "https://fullstackopen.com/en/part9",
+      "resourceDescription": "Complete FSO Part 9: TypeScript intro, typing Express, React with types, Patientor.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/30LWjhZzg50",
+      "effortHours": 30,
+      "prerequisites": [
+        "fso-graphql"
+      ],
+      "mastery": {
+        "explain": "Explain TypeScript type safety and its main trade-offs without notes.",
+        "build": "Build the Patientor app from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in the Patientor app, diagnose it, and document the fix."
+      },
+      "labOutcome": "FSO Patientor — a TypeScript medical record app.",
+      "checklist": [
+        "Complete FSO Part 9a–9d",
+        "Build Patientor backend with TypeScript",
+        "Build Patientor frontend with typed components",
+        "Use discriminated unions for entry types",
+        "No usage of `any`",
+        "Push to GitHub"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 9",
+          "url": "https://fullstackopen.com/en/part9",
+          "kind": "curriculum"
+        },
+        {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "kind": "documentation"
+        }
+      ],
+      "portfolioMilestone": "Patientor"
+    },
+    {
+      "id": "fso-cicd",
+      "phaseId": "fullstack-open",
+      "sequence": 27,
+      "title": "CI/CD (FSO Part 11)",
+      "category": "Delivery",
+      "objective": "Automate verification and deployment with GitHub Actions.",
+      "primaryUrl": "https://fullstackopen.com/en/part11",
+      "resourceDescription": "Complete FSO Part 11: CI/CD, GitHub Actions, deployment, keeping green.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/scEDHsr3APg",
+      "effortHours": 20,
+      "prerequisites": [
+        "fso-typescript"
+      ],
+      "mastery": {
+        "explain": "Explain CI/CD with GitHub Actions and its main trade-offs without notes.",
+        "build": "Build a pipeline that tests, builds, and deploys from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a pipeline that tests, builds, and deploys, diagnose it, and document the fix."
+      },
+      "labOutcome": "A CI pipeline with lint, test, build, and deploy steps.",
+      "checklist": [
+        "Complete FSO Part 11a–11e",
+        "Set up GitHub Actions for a project",
+        "Add lint, type-check, test, build steps",
+        "Configure deployment on push to main",
+        "Add branch protection requiring CI pass"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 11",
+          "url": "https://fullstackopen.com/en/part11",
+          "kind": "curriculum"
+        },
+        {
+          "title": "GitHub Actions Docs",
+          "url": "https://docs.github.com/actions",
+          "kind": "documentation"
+        }
+      ]
+    },
+    {
+      "id": "fso-docker",
+      "phaseId": "fullstack-open",
+      "sequence": 28,
+      "title": "Docker & containers (FSO Part 12)",
+      "category": "Platform",
+      "objective": "Containerize applications with Docker and Docker Compose.",
+      "primaryUrl": "https://fullstackopen.com/en/part12",
+      "resourceDescription": "Complete FSO Part 12: Containers, building environments, orchestration.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/pg19Z8LL06w",
+      "effortHours": 22,
+      "prerequisites": [
+        "fso-cicd"
+      ],
+      "mastery": {
+        "explain": "Explain Docker and containerization and its main trade-offs without notes.",
+        "build": "Build a docker-compose setup for a full-stack app from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a docker-compose setup for a full-stack app, diagnose it, and document the fix."
+      },
+      "labOutcome": "A docker-compose stack with persistent volumes and documented setup.",
+      "checklist": [
+        "Complete FSO Part 12a–12c",
+        "Containerize an app with a Dockerfile",
+        "Create docker-compose.yml for multi-service dev",
+        "Configure persistent volumes",
+        "Document local setup"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 12",
+          "url": "https://fullstackopen.com/en/part12",
+          "kind": "curriculum"
+        },
+        {
+          "title": "Docker Docs",
+          "url": "https://docs.docker.com/",
+          "kind": "documentation"
+        }
+      ]
+    },
+    {
+      "id": "fso-postgresql",
+      "phaseId": "fullstack-open",
+      "sequence": 29,
+      "title": "PostgreSQL & Sequelize (FSO Part 13)",
+      "category": "Relational Data",
+      "objective": "Model data with relational tables, joins, and migrations.",
+      "primaryUrl": "https://fullstackopen.com/en/part13",
+      "resourceDescription": "Complete FSO Part 13: Sequelize, join tables, migrations, many-to-many.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/qw--VYLpxG4",
+      "effortHours": 24,
+      "prerequisites": [
+        "fso-docker"
+      ],
+      "mastery": {
+        "explain": "Explain PostgreSQL and Sequelize ORM and its main trade-offs without notes.",
+        "build": "Build a relational schema with migrations from scratch with documented evidence.",
+        "debug": "Introduce a realistic failure in a relational schema with migrations, diagnose it, and document the fix."
+      },
+      "labOutcome": "Blog List refactored from MongoDB to PostgreSQL with Sequelize.",
+      "checklist": [
+        "Complete FSO Part 13a–13d",
+        "Set up PostgreSQL with Sequelize",
+        "Create models with associations",
+        "Write and run migrations",
+        "Implement join queries"
+      ],
+      "resources": [
+        {
+          "title": "Full Stack Open — Part 13",
+          "url": "https://fullstackopen.com/en/part13",
+          "kind": "curriculum"
+        },
+        {
+          "title": "PostgreSQL Docs",
+          "url": "https://www.postgresql.org/docs/",
+          "kind": "documentation"
+        }
+      ],
+      "secondaryResources": [
+        {
+          "title": "SQLBolt",
+          "url": "https://sqlbolt.com/",
+          "kind": "interactive"
+        }
+      ]
+    }
+  ],
+  "vi": [
+    {
+      "id": "linux-networking",
+      "title": "Linux & Networking",
+      "category": "Foundations",
+      "url": "/docs/foundations/linux-networking",
+      "objective": "Understand processes, permissions, pipes, DNS, TCP, TLS, and HTTP.",
+      "lab": "A bash health-check recording DNS, TCP, TLS, and HTTP status.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/k1RI5locZE4"
+    },
+    {
+      "id": "docker-backend",
+      "title": "Docker",
+      "category": "Foundations",
+      "url": "/docs/foundations/docker",
+      "objective": "Containerize a real application with images, layers, networks, volumes, and Compose.",
+      "lab": "A complete local stack launched with one docker compose command.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/pg19Z8LL06w"
+    },
+    {
+      "id": "postgresql-backend",
+      "title": "PostgreSQL",
+      "category": "Data Layer",
+      "url": "/docs/data/postgresql",
+      "objective": "Design schemas, constraints, indexes, transactions, and query plans.",
+      "lab": "A normalized schema with seed data and three improved slow queries.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/qw--VYLpxG4"
+    },
+    {
+      "id": "redis-caching",
+      "title": "Redis & Caching",
+      "category": "Data Layer",
+      "url": "/docs/data/redis",
+      "objective": "Use in-memory data structures and caching patterns with proper invalidation.",
+      "lab": "A cache-aside layer with TTL, invalidation, and latency comparison.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/jgpVdJB2sKQ"
+    },
+    {
+      "id": "caching-tradeoffs",
+      "title": "Caching trade-offs",
+      "category": "Data Layer",
+      "url": "/docs/data/caching",
+      "objective": "Reason about when caching helps and define invalidation ownership.",
+      "lab": "A failure-mode doc and test proving cache does not violate a critical data rule.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/dGAgxozNWFE"
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Distributed Systems",
+      "category": "Architecture",
+      "url": "/docs/architecture/distributed-systems",
+      "objective": "Reason about partial failure, consistency, replication, and partitioning.",
+      "lab": "A consistent-hashing simulation showing movement when nodes join/leave.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/UEAMfLPZZhE"
+    },
+    {
+      "id": "microservices",
+      "title": "Microservices",
+      "category": "Architecture",
+      "url": "/docs/architecture/microservices",
+      "objective": "Draw service boundaries based on ownership and understand when a monolith is better.",
+      "lab": "A boundary decision doc and one isolated service only where operational cost is justified.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/rv4LlmLmVWk"
+    },
+    {
+      "id": "load-balancing",
+      "title": "Load Balancing",
+      "category": "Architecture",
+      "url": "/docs/architecture/load-balancing",
+      "objective": "Understand L4/L7 balancing, health checks, and traffic distribution.",
+      "lab": "Three instances behind a reverse proxy with demonstrated health-check failure.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/K0Ta65OqQkY"
+    },
+    {
+      "id": "scalability-reliability",
+      "title": "Scalability & Reliability",
+      "category": "Architecture",
+      "url": "/docs/architecture/scalability-reliability",
+      "objective": "Design retries, timeouts, circuit breaking, and redundancy.",
+      "lab": "A flaky dependency protected by timeouts, retry/backoff, and circuit breaker.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/4y_n3c-pQnI"
+    },
+    {
+      "id": "queues-eda",
+      "title": "Queues & Event-Driven Architecture",
+      "category": "Messaging",
+      "url": "/docs/messaging/queues-eda",
+      "objective": "Use async messages to decouple work with retry discipline and idempotent outcomes.",
+      "lab": "A job pipeline with event handling, safe retries, and a dead-letter path.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/W4_aGb_MOls"
+    },
+    {
+      "id": "kafka-rabbitmq",
+      "title": "Kafka & RabbitMQ",
+      "category": "Messaging",
+      "url": "/docs/messaging/kafka-rabbitmq",
+      "objective": "Select a broker by delivery, ordering, retention, and operational needs.",
+      "lab": "An order event fan-out with idempotency and a DLQ.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/vh_A47Z9mMo"
+    },
+    {
+      "id": "kubernetes-backend",
+      "title": "Kubernetes",
+      "category": "Platform & Ops",
+      "url": "/docs/platform/kubernetes",
+      "objective": "Understand pods, deployments, services, ingress, and autoscaling.",
+      "lab": "A service deployed to a local cluster with ingress and deliberate rollback.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/X48VuDVv0do"
+    },
+    {
+      "id": "cloud-primitives",
+      "title": "Cloud primitives",
+      "category": "Platform & Ops",
+      "url": "/docs/platform/cloud",
+      "objective": "Use compute, storage, networking, IAM, and managed services while controlling cost.",
+      "lab": "A small cloud deployment with least-privilege access and cleanup.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/3hLmDS179YE"
+    },
+    {
+      "id": "cicd-backend",
+      "title": "CI/CD",
+      "category": "Platform & Ops",
+      "url": "/docs/platform/cicd",
+      "objective": "Build a verified delivery pipeline with test gates and a controlled release path.",
+      "lab": "A pipeline that tests, builds, and deploys with a documented rollback.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/scEDHsr3APg"
+    },
+    {
+      "id": "observability",
+      "title": "Observability",
+      "category": "Platform & Ops",
+      "url": "/docs/platform/observability",
+      "objective": "Use logs, metrics, traces, dashboards, and alerts for operational questions.",
+      "lab": "An ops dashboard and an alert tested against a controlled failure.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/r8UvWSX3KA8"
+    },
+    {
+      "id": "security-backend",
+      "title": "Application Security",
+      "category": "Quality",
+      "url": "/docs/quality/security",
+      "objective": "Apply threat-aware engineering to web risks, identity, secrets, and inputs.",
+      "lab": "A threat model, security test pass, and prioritized remediation plan.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/2_lswM1S264"
+    },
+    {
+      "id": "testing-strategy",
+      "title": "Testing Strategy",
+      "category": "Quality",
+      "url": "/docs/quality/testing",
+      "objective": "Design a test pyramid defending the most consequential risks.",
+      "lab": "A test strategy mapped to risk, plus one regression test for an incident.",
+      "videoEmbedUrl": "https://www.youtube.com/embed/u6QfIXgjwGQ"
+    }
+  ],
+  "Og": [
+    {
+      "slug": "python-fundamentals",
+      "title": "Python fundamentals",
+      "category": "Tooling Floor",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/rfscVS0vtbw"
+    },
+    {
+      "slug": "numpy-and-vectorized-thinking",
+      "title": "NumPy and vectorized thinking",
+      "category": "Tooling Floor",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/QUT1VHiLmmI"
+    },
+    {
+      "slug": "pandas",
+      "title": "Pandas",
+      "category": "Tooling Floor",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/vmEHCJofslg"
+    },
+    {
+      "slug": "notebooks-environments-git",
+      "title": "Notebooks, environments & Git",
+      "category": "Tooling Floor",
+      "effort": 12,
+      "videoEmbedUrl": "https://www.youtube.com/embed/HW29067qVWk"
+    },
+    {
+      "slug": "plotting-to-see",
+      "title": "Plotting to see, not to decorate",
+      "category": "Tooling Floor",
+      "effort": 12,
+      "videoEmbedUrl": "https://www.youtube.com/embed/UO98lJQ3QGI"
+    },
+    {
+      "slug": "linear-algebra-intuition",
+      "title": "Linear algebra intuition",
+      "category": "Math on Demand",
+      "effort": 15,
+      "videoEmbedUrl": "https://www.youtube.com/embed/fNk_zzaMoSs"
+    },
+    {
+      "slug": "derivatives-and-chain-rule",
+      "title": "Derivatives and the chain rule",
+      "category": "Math on Demand",
+      "effort": 15,
+      "videoEmbedUrl": "https://www.youtube.com/embed/WUvTyaaNkzM"
+    },
+    {
+      "slug": "probability-and-distributions",
+      "title": "Probability and distributions",
+      "category": "Math on Demand",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/OyddY7DlV58"
+    },
+    {
+      "slug": "statistical-inference",
+      "title": "Statistical inference",
+      "category": "Math on Demand",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/vemZtEM63GY"
+    },
+    {
+      "slug": "gradient-descent-by-hand",
+      "title": "Gradient descent by hand",
+      "category": "Math on Demand",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/sDv4f4s2SB8"
+    },
+    {
+      "slug": "framing-an-ml-problem",
+      "title": "Framing an ML problem",
+      "category": "Supervised Learning",
+      "effort": 14,
+      "videoEmbedUrl": "https://www.youtube.com/embed/nKW8Ndu7Mjw"
+    },
+    {
+      "slug": "linear-and-logistic-regression",
+      "title": "Linear & logistic regression",
+      "category": "Supervised Learning",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/yIYKR4sgzI8"
+    },
+    {
+      "slug": "validation-and-leakage",
+      "title": "Validation, cross-validation & leakage",
+      "category": "Supervised Learning",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/fSytzGwwBVw"
+    },
+    {
+      "slug": "metrics-that-match",
+      "title": "Metrics that match the problem",
+      "category": "Supervised Learning",
+      "effort": 14,
+      "videoEmbedUrl": "https://www.youtube.com/embed/4jRBRDbJemM"
+    },
+    {
+      "slug": "trees-and-forests",
+      "title": "Decision trees & random forests",
+      "category": "Supervised Learning",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/_L39rN6gz7Y"
+    },
+    {
+      "slug": "gradient-boosting",
+      "title": "Gradient boosting",
+      "category": "Supervised Learning",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/3CC4N4z3GJc"
+    },
+    {
+      "slug": "model-diagnosis",
+      "title": "Model diagnosis: bias & variance",
+      "category": "Supervised Learning",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/EuBBz3bI-aA"
+    },
+    {
+      "slug": "feature-engineering",
+      "title": "Feature engineering",
+      "category": "Unsupervised & Features",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/vpm87bXkE4w"
+    },
+    {
+      "slug": "encoding-and-scaling",
+      "title": "Encoding and scaling",
+      "category": "Unsupervised & Features",
+      "effort": 14,
+      "videoEmbedUrl": "https://www.youtube.com/embed/0s_14436500"
+    },
+    {
+      "slug": "clustering",
+      "title": "Clustering",
+      "category": "Unsupervised & Features",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/4b5d3muPQmA"
+    },
+    {
+      "slug": "dimensionality-reduction",
+      "title": "Dimensionality reduction",
+      "category": "Unsupervised & Features",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/FgakZw6K1QQ"
+    },
+    {
+      "slug": "anomaly-detection",
+      "title": "Anomaly detection",
+      "category": "Unsupervised & Features",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/086OcT-5DYI"
+    },
+    {
+      "slug": "micrograd",
+      "title": "Build micrograd",
+      "category": "Deep Learning",
+      "effort": 24,
+      "videoEmbedUrl": "https://www.youtube.com/embed/VMj-3S1tku0"
+    },
+    {
+      "slug": "mlp-from-scratch",
+      "title": "MLP from scratch, then in PyTorch",
+      "category": "Deep Learning",
+      "effort": 24,
+      "videoEmbedUrl": "https://www.youtube.com/embed/TCH_1BHY58I"
+    },
+    {
+      "slug": "training-dynamics",
+      "title": "Training dynamics",
+      "category": "Deep Learning",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/IHZwWFHWa-w"
+    },
+    {
+      "slug": "cnns",
+      "title": "CNNs",
+      "category": "Deep Learning",
+      "effort": 20,
+      "videoEmbedUrl": "https://www.youtube.com/embed/pj9-rr1wDhM"
+    },
+    {
+      "slug": "sequences-and-attention",
+      "title": "Sequences and attention",
+      "category": "Deep Learning",
+      "effort": 24,
+      "videoEmbedUrl": "https://www.youtube.com/embed/eMlx5fFNoYc"
+    },
+    {
+      "slug": "embeddings",
+      "title": "Embeddings",
+      "category": "Deep Learning",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/gQddtTdmG_8"
+    },
+    {
+      "slug": "using-llm-apis",
+      "title": "Using LLM APIs properly",
+      "category": "Applied LLMs",
+      "effort": 14,
+      "videoEmbedUrl": "https://www.youtube.com/embed/brE3gOcLdSI"
+    },
+    {
+      "slug": "vector-search",
+      "title": "Vector search and retrieval",
+      "category": "Applied LLMs",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/klTvEwg3oJ4"
+    },
+    {
+      "slug": "rag-end-to-end",
+      "title": "RAG end to end",
+      "category": "Applied LLMs",
+      "effort": 24,
+      "videoEmbedUrl": "https://www.youtube.com/embed/sVcwVQRHIc8"
+    },
+    {
+      "slug": "evaluating-llm-systems",
+      "title": "Evaluating LLM systems",
+      "category": "Applied LLMs",
+      "effort": 20,
+      "videoEmbedUrl": "https://www.youtube.com/embed/T-D1OfcDW1M"
+    },
+    {
+      "slug": "agents-and-tool-use",
+      "title": "Agents and tool use",
+      "category": "Applied LLMs",
+      "effort": 20,
+      "videoEmbedUrl": "https://www.youtube.com/embed/sal78ACtGTc"
+    },
+    {
+      "slug": "serving-a-model",
+      "title": "Serving a model",
+      "category": "Ship It",
+      "effort": 20,
+      "videoEmbedUrl": "https://www.youtube.com/embed/GN6ICac3OXY"
+    },
+    {
+      "slug": "containerize-and-deploy",
+      "title": "Containerize and deploy",
+      "category": "Ship It",
+      "effort": 16,
+      "videoEmbedUrl": "https://www.youtube.com/embed/1v_4S_Dk-kM"
+    },
+    {
+      "slug": "experiment-tracking",
+      "title": "Experiment tracking",
+      "category": "Ship It",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/qreP3Jm_Ujg"
+    },
+    {
+      "slug": "pipelines-and-retraining",
+      "title": "Pipelines and retraining",
+      "category": "Ship It",
+      "effort": 20,
+      "videoEmbedUrl": "https://www.youtube.com/embed/9I_vI_y3s1g"
+    },
+    {
+      "slug": "monitoring-and-drift",
+      "title": "Monitoring and drift",
+      "category": "Ship It",
+      "effort": 20,
+      "videoEmbedUrl": "https://www.youtube.com/embed/0e_l0eWfEHg"
+    },
+    {
+      "slug": "the-system-view",
+      "title": "The system view",
+      "category": "Ship It",
+      "effort": 18,
+      "videoEmbedUrl": "https://www.youtube.com/embed/Y0rQzGjZJ3U"
+    },
+    {
+      "slug": "capstone",
+      "title": "Own problem, own data, shipped",
+      "category": "Capstone",
+      "effort": 60,
+      "videoEmbedUrl": "https://www.youtube.com/embed/aircAruvnKk"
+    }
+  ],
+  "Xd": [
+    {
+      "phaseId": "foundations",
+      "title": "Foundations portfolio",
+      "synopsis": "Recipes, Landing Page, Rock Paper Scissors, Etch-a-Sketch, and Calculator.",
+      "productionSignals": [
+        "Semantic HTML",
+        "Flexbox layouts",
+        "Interactive JavaScript",
+        "Clean Git history"
+      ],
+      "outcome": "A showcase of front-end fundamentals across 5 projects.",
+      "objective": "Demonstrate HTML, CSS Flexbox, and JavaScript mastery.",
+      "techStack": [
+        "HTML5",
+        "CSS3 (Flexbox)",
+        "Vanilla JavaScript",
+        "Git"
+      ],
+      "acceptanceCriteria": [
+        "All 5 projects live on GitHub Pages",
+        "HTML validates",
+        "Calculator handles edge cases"
+      ]
+    },
+    {
+      "phaseId": "intermediate-html-css",
+      "title": "Intermediate HTML & CSS portfolio",
+      "synopsis": "Sign-up Form and Admin Dashboard showcasing forms, validation, and CSS Grid.",
+      "productionSignals": [
+        "Accessible forms with validation",
+        "CSS Grid layouts",
+        "Custom properties"
+      ],
+      "outcome": "Professional-quality layouts with accessible, validated forms.",
+      "objective": "Demonstrate intermediate CSS, forms, and Grid.",
+      "techStack": [
+        "HTML5",
+        "CSS3 (Grid, Custom Properties)",
+        "JavaScript"
+      ],
+      "acceptanceCriteria": [
+        "Forms pass keyboard-only test",
+        "Grid layouts work across breakpoints"
+      ]
+    },
+    {
+      "phaseId": "javascript",
+      "title": "JavaScript portfolio",
+      "synopsis": "Tic-Tac-Toe, Restaurant Page, Todo List, Weather App, Knights Travails, HashMaps, and Battleship.",
+      "productionSignals": [
+        "Design patterns (factory, module)",
+        "Async API consumption",
+        "Unit testing with Jest & TDD",
+        "Data structures & algorithms (BFS)",
+        "Modular Webpack bundling"
+      ],
+      "outcome": "A credible JavaScript portfolio demonstrating architecture, async APIs, TDD testing, and CS algorithms.",
+      "objective": "Build apps with clean modular architecture, async patterns, TDD, and algorithms.",
+      "techStack": [
+        "JavaScript (ES6+)",
+        "Webpack",
+        "Jest",
+        "Fetch APIs",
+        "Data Structures"
+      ],
+      "acceptanceCriteria": [
+        "Weather App handles errors gracefully",
+        "Todo List persists data",
+        "Battleship passes complete Jest test suite",
+        "Knights Travails finds shortest path"
+      ]
+    },
+    {
+      "phaseId": "advanced-html-css",
+      "title": "Advanced HTML & CSS portfolio",
+      "synopsis": "A polished Homepage Clone with animations, accessibility, and responsive design.",
+      "productionSignals": [
+        "CSS animations and transitions",
+        "WAVE accessibility pass",
+        "Responsive across breakpoints"
+      ],
+      "outcome": "A pixel-perfect responsive page that's accessible to all users.",
+      "objective": "Polish interfaces with animations, accessibility, and responsive design.",
+      "techStack": [
+        "HTML5",
+        "CSS3 (Animations, Media Queries)",
+        "ARIA"
+      ],
+      "acceptanceCriteria": [
+        "No horizontal scroll at 320px",
+        "WAVE shows zero critical issues",
+        "Animations are purposeful"
+      ]
+    },
+    {
+      "phaseId": "fullstack-open",
+      "title": "Full Stack Open portfolio",
+      "synopsis": "Phonebook, Blog List, and Patientor with TypeScript, CI/CD, Docker, and PostgreSQL.",
+      "productionSignals": [
+        "React + Express full-stack",
+        "JWT authentication",
+        "TypeScript strict mode",
+        "CI/CD pipeline",
+        "Docker Compose"
+      ],
+      "outcome": "Production-ready full-stack apps with types, CI, containers, and relational data.",
+      "objective": "Build complete products with modern tooling.",
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "acceptanceCriteria": [
+        "Patientor has zero `any` escapes",
+        "CI blocks on failure",
+        "docker-compose up starts the stack"
+      ]
+    },
+    {
+      "phaseId": "backend",
+      "title": "Event-driven systems",
+      "synopsis": "An observable, event-driven system with queues, caches, and operational documentation.",
+      "productionSignals": [
+        "Idempotent consumers with DLQ",
+        "Metrics, logs, traces, and alerts",
+        "System design doc and postmortem"
+      ],
+      "outcome": "A backend capstone demonstrating systems reasoning.",
+      "objective": "Design and operate a distributed backend under realistic failures.",
+      "techStack": [
+        "Redis",
+        "Kafka/RabbitMQ",
+        "Kubernetes",
+        "Prometheus/Grafana",
+        "PostgreSQL"
+      ],
+      "acceptanceCriteria": [
+        "Message replay doesn't duplicate",
+        "DLQ captures failures",
+        "Alert fires on simulated failure"
+      ]
+    },
+    {
+      "phaseId": "applied-ai",
+      "title": "Full-stack applied-AI capstone",
+      "synopsis": "An AI-enabled product with evaluation, transparency, and production safeguards.",
+      "productionSignals": [
+        "Baseline and evaluation before quality claims",
+        "Data provenance documentation",
+        "Model monitoring and human fallback"
+      ],
+      "outcome": "A documented AI system you can demonstrate and defend in a technical interview.",
+      "objective": "Build and deploy a complete AI system responsibly.",
+      "techStack": [
+        "Python",
+        "PyTorch/scikit-learn",
+        "FastAPI",
+        "Docker",
+        "LLM APIs",
+        "Vector DB"
+      ],
+      "acceptanceCriteria": [
+        "Model outperforms baseline",
+        "No data leakage",
+        "API deployed with health checks",
+        "Monitoring tracks drift"
+      ]
+    }
+  ]
+}
