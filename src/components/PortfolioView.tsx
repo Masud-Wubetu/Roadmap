@@ -10,6 +10,7 @@ import {
   Share2,
 } from "lucide-react";
 import { Navbar, type NavUser } from "@/components/Navbar";
+import { NOTE_CARD_PALETTES, PushPin } from "@/components/PushPin";
 
 interface ProfileData {
   username: string;
@@ -153,9 +154,9 @@ export function PortfolioView({ username }: { username: string }) {
             </div>
           </section>
 
-          {/* Clean Projects Canvas */}
-          <section className="w-full px-4 py-10 sm:px-6">
-            <div className="mx-auto max-w-6xl space-y-6">
+          {/* Exercise-Book Canvas with PushPin Project Cards */}
+          <section className="bg-exercise-book w-full px-4 py-12 sm:px-6">
+            <div className="mx-auto max-w-6xl space-y-8">
               <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">
                 Shipped <span className="font-hand text-[#0F7F8E] dark:text-teal-400">Projects</span>
               </h2>
@@ -165,17 +166,30 @@ export function PortfolioView({ username }: { username: string }) {
                   No projects deployed yet. Complete Stage 4 of any module to publish it here.
                 </div>
               ) : (
-                <div className="grid gap-6 md:grid-cols-2">
-                  {profile.projectSubmissions.map((sub) => {
+                <div className="grid gap-8 pt-2 md:grid-cols-2">
+                  {profile.projectSubmissions.map((sub, idx) => {
+                    const pal = NOTE_CARD_PALETTES[idx % NOTE_CARD_PALETTES.length];
+                    const tiltClass = idx % 2 === 0 ? "-rotate-[0.6deg]" : "rotate-[0.6deg]";
                     return (
                       <div
                         key={sub.id}
-                        className="group relative flex min-h-[240px] flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-[#0b1733]"
+                        className={`group relative rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33] ${tiltClass}`}
                       >
+                        <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                          <PushPin color={pal.pinColor} />
+                        </span>
+
+                        <div className={`relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-xl p-6 ${pal.inner}`}>
+                          <span
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-7xl leading-none opacity-[0.10] ${pal.num}`}
+                          >
+                            ♞
+                          </span>
 
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
+                            <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${pal.num}`}>
                               {sub.module.code} &nbsp;•&nbsp; {sub.status}
                             </span>
                             <CheckCircle2 className="h-4 w-4 text-emerald-500" />
@@ -184,8 +198,8 @@ export function PortfolioView({ username }: { username: string }) {
                           <h3 className="mt-4 text-xl font-bold tracking-tight text-[#0B132B] dark:text-white">
                             {sub.module.title}
                           </h3>
-                          <p className="mt-1 text-xs text-slate-400">{sub.module.tier.name}</p>
-                          <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{sub.module.tier.name}</p>
+                          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                             {sub.architectureNotes}
                           </p>
                         </div>
@@ -196,7 +210,7 @@ export function PortfolioView({ username }: { username: string }) {
                               href={sub.liveUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 text-blue-600 hover:underline dark:text-blue-400"
+                              className="inline-flex items-center gap-1.5 text-[#0F7F8E] hover:underline dark:text-teal-400"
                             >
                               <ExternalLink className="h-3.5 w-3.5" />
                               Live App
@@ -205,16 +219,17 @@ export function PortfolioView({ username }: { username: string }) {
                               href={sub.repoUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-blue-600 dark:text-slate-300"
+                              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0F7F8E] dark:text-slate-300"
                             >
                               <GitBranch className="h-3.5 w-3.5" />
                               Source Code
                             </a>
                           </div>
 
-                          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600 transition-all duration-500 ease-in-out group-hover:rotate-[360deg] group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-950/60 dark:text-blue-400">
+                          <span className={`flex h-12 w-12 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] dark:bg-slate-900 ${pal.iconBase}`}>
                             <Rocket className="h-6 w-6" />
                           </span>
+                        </div>
                         </div>
                       </div>
                     );

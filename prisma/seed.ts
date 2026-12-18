@@ -1,10 +1,9 @@
 import "dotenv/config";
 import dns from "dns";
 dns.setDefaultResultOrder("ipv4first");
-import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
-import { PrismaClient, ProgressStatus, StageType, SubmissionStatus, TaskType } from "../src/generated/prisma/client";
+import { PrismaClient, StageType, TaskType } from "../src/generated/prisma/client";
 import { EXTRA_TRACKS, NODE_TS_TRACK } from "./curriculum-data";
 import { CS_CORE_GFG_TRACK } from "./cs-core-curriculum";
 import { APPLIED_AI_TRACK } from "./applied-ai-curriculum";
@@ -260,157 +259,12 @@ async function main() {
     });
   }
 
-  const passwordHash = await bcrypt.hash("password123", 10);
-
-  const demoUser = await prisma.user.upsert({
-    where: { email: "demo@roadmap.dev" },
-    update: { activeTrackId: defaultTrack.id },
-    create: {
-      email: "demo@roadmap.dev",
-      username: "demobuilder",
-      name: "Demo Builder",
-      passwordHash,
-      githubUsername: "demobuilder",
-      bio: "Shipping full-stack projects through the 4-stage mastery loop.",
-      activeTrackId: defaultTrack.id,
+  // Remove legacy demo user accounts if present
+  await prisma.user.deleteMany({
+    where: {
+      email: { in: ["demo@roadmap.dev", "alex@roadmap.dev"] },
     },
   });
-
-  const peerUser = await prisma.user.upsert({
-    where: { email: "alex@roadmap.dev" },
-    update: { activeTrackId: defaultTrack.id },
-    create: {
-      email: "alex@roadmap.dev",
-      username: "alexchen",
-      name: "Alex Chen",
-      passwordHash,
-      githubUsername: "alexchen-dev",
-      bio: "Building Tier 2 issue tracker and reviewing peer PRs.",
-      activeTrackId: defaultTrack.id,
-    },
-  });
-
-  const today = new Date();
-  const dateStr = (daysAgo: number) => {
-    const d = new Date(today);
-    d.setDate(d.getDate() - daysAgo);
-    return d.toISOString().slice(0, 10);
-  };
-
-  await prisma.streak.upsert({
-    where: { userId: demoUser.id },
-    update: {
-      currentStreak: 5,
-      longestStreak: 9,
-      freezesRemaining: 2,
-      lastActiveDate: today,
-      activityDates: [dateStr(4), dateStr(3), dateStr(2), dateStr(1), dateStr(0)],
-    },
-    create: {
-      userId: demoUser.id,
-      currentStreak: 5,
-      longestStreak: 9,
-      freezesRemaining: 2,
-      lastActiveDate: today,
-      activityDates: [dateStr(4), dateStr(3), dateStr(2), dateStr(1), dateStr(0)],
-    },
-  });
-
-  // Seed M1 completed for demoUser and M2 in progress
-  const m1 = await prisma.module.findUnique({
-    where: { slug: "m1-web-mechanics-html-css" },
-    include: { stages: { include: { tasks: true } }, quizzes: true },
-  });
-
-  if (m1) {
-    for (const stage of m1.stages) {
-      await prisma.userProgress.upsert({
-        where: { userId_stageId: { userId: demoUser.id, stageId: stage.id } },
-        update: {},
-        create: {
-          userId: demoUser.id,
-          moduleId: m1.id,
-          stageId: stage.id,
-          status: ProgressStatus.COMPLETED,
-          completedTaskIds: stage.tasks.map((t) => t.id),
-          notesMarkdown:
-            stage.type === StageType.TUTORIAL
-              ? "Key insight: border-box prevents padding from breaking fluid grids."
-              : "",
-          commitmentProofUrl:
-            stage.type === StageType.COMMITMENT
-              ? "https://github.com/demobuilder/m1-3way-layout/commit/a1b2c3d"
-              : null,
-          commitmentReflection:
-            stage.type === StageType.COMMITMENT
-              ? "Flexbox-only needed nested wrappers for 2D alignment; Grid-only handled page regions cleanly; Hybrid (Grid macro + Flex micro) was the most maintainable."
-              : null,
-          completedAt: today,
-        },
-      });
-    }
-
-    if (m1.quizzes[0]) {
-      const existingAttempt = await prisma.quizAttempt.findFirst({
-        where: { userId: demoUser.id, quizId: m1.quizzes[0].id },
-      });
-      if (!existingAttempt) {
-        await prisma.quizAttempt.create({
-          data: {
-            userId: demoUser.id,
-            quizId: m1.quizzes[0].id,
-            score: 4,
-            totalQuestions: 5,
-            passed: true,
-            answers: { "m1-q1": 1, "m1-q2": 1, "m1-q3": 1, "m1-q4": 0, "m1-q5": 1 },
-            missedTopics: ["Browser Rendering"],
-            tradeoffNote:
-              "Use Flexbox for 1D component alignment (navbars, button groups) and CSS Grid for 2D page/card layouts where rows and columns align simultaneously.",
-            nextReviewAt: new Date(Date.now() - 86400000), // due for spaced repetition!
-          },
-        });
-      }
-    }
-
-    await prisma.projectSubmission.upsert({
-      where: { userId_moduleId: { userId: demoUser.id, moduleId: m1.id } },
-      update: {},
-      create: {
-        userId: demoUser.id,
-        moduleId: m1.id,
-        repoUrl: "https://github.com/demobuilder/dev-portfolio-m1",
-        liveUrl: "https://demobuilder-portfolio.vercel.app",
-        architectureNotes:
-          "Built with semantic HTML5 landmarks, CSS custom properties, and hybrid Grid+Flexbox layout. Zero horizontal overflow from 375px to 1440px.",
-        rubricChecklist: m1.stages
-          .find((s) => s.type === StageType.PROJECT)
-          ?.tasks.map((t) => t.id) ?? [],
-        status: SubmissionStatus.VERIFIED,
-        verifiedAt: today,
-      },
-    });
-  }
-
-  // Seed a peer submission from Alex Chen for Peer Review Hub
-  const m2 = await prisma.module.findUnique({
-    where: { slug: "m2-javascript-dom" },
-  });
-  if (m2) {
-    await prisma.projectSubmission.upsert({
-      where: { userId_moduleId: { userId: peerUser.id, moduleId: m2.id } },
-      update: {},
-      create: {
-        userId: peerUser.id,
-        moduleId: m2.id,
-        repoUrl: "https://github.com/alexchen-dev/kanban-dom-board",
-        liveUrl: "https://alexchen-kanban.vercel.app",
-        architectureNotes:
-          "Implemented event delegation on the board container, HTML5 drag-and-drop with keyboard move fallback, and safe JSON.parse localStorage persistence.",
-        rubricChecklist: [],
-        status: SubmissionStatus.SUBMITTED,
-      },
-    });
-  }
 
   console.log("Seed completed successfully.");
 }

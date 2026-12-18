@@ -483,7 +483,7 @@ export function ModuleWorkspace({ slug }: { slug: string }) {
 
       {/* Clean Exercise Book Workspace */}
       <main className="w-full px-4 py-8 sm:px-6 sm:py-10">
-        <div className="mx-auto max-w-6xl space-y-6">
+        <div className="mx-auto max-w-7xl space-y-6">
           {feedbackMsg && (
             <div
               className={`rounded-xl border p-4 text-sm font-medium shadow-xs ${

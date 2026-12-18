@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Braces,
   CheckCircle2,
   Cloud,
@@ -230,78 +231,179 @@ export function SectionPageView({ slug }: { slug: string }) {
 
       {/* Clean Exercise-Book Study Workspace */}
       <section className="w-full px-4 py-10 sm:px-6">
-        <div className="mx-auto max-w-6xl space-y-12">
-          {/* Section Notes Reader */}
+        <div className="mx-auto max-w-7xl space-y-12">
+          {/* Section Notes as Horizontal Book Tabs Above Large Exercise Book */}
           {section.modules.length > 0 && (() => {
             const activeMod = section.modules[activeNoteIdx] ?? section.modules[0];
             return (
-              <div className="grid gap-8 lg:grid-cols-12">
-                {/* Left Sticky Topic Index */}
-                <aside className="lg:col-span-4">
-                  <div className="sticky top-24 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#0b1733]">
-                    <div className={`mb-3 border-b border-slate-100 pb-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] dark:border-slate-800 ${bookTheme.accentText}`}>
-                      Section Notes ({section.modules.length})
-                    </div>
-                    <div className="max-h-[65vh] space-y-1 overflow-y-auto pr-1">
-                      {section.modules.map((m, idx) => {
-                        const selected = idx === activeNoteIdx;
-                        return (
-                          <button
-                            key={m.id}
-                            type="button"
-                            onClick={() => setActiveNoteIdx(idx)}
-                            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition ${
+              <div className="space-y-5">
+                {/* Book Tabs Row */}
+                <div>
+                  <div className={`mb-3 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${bookTheme.accentText}`}>
+                    <BookOpen className="h-3.5 w-3.5" />
+                    <span>Section Note Books ({section.modules.length})</span>
+                  </div>
+                  <div
+                    style={{ perspective: "1200px" }}
+                    className="flex gap-5 overflow-x-auto px-2 pt-3 pb-5"
+                  >
+                    {section.modules.map((m, idx) => {
+                      const selected = idx === activeNoteIdx;
+                      const coverPalettes = [
+                        {
+                          cover: "from-[#0F7F8E] via-[#0D6E7B] to-[#09535D]",
+                          spine: "bg-[#073E46]",
+                          badge: "bg-teal-200/20 text-teal-100 border-teal-200/30",
+                          ring: "ring-[#0F7F8E]/50",
+                        },
+                        {
+                          cover: "from-[#D95D24] via-[#C2410C] to-[#9A3412]",
+                          spine: "bg-[#7C2D12]",
+                          badge: "bg-orange-200/20 text-orange-100 border-orange-200/30",
+                          ring: "ring-orange-500/50",
+                        },
+                        {
+                          cover: "from-[#3B5BDB] via-[#2563EB] to-[#1D4ED8]",
+                          spine: "bg-[#1E3A8A]",
+                          badge: "bg-blue-200/20 text-blue-100 border-blue-200/30",
+                          ring: "ring-blue-500/50",
+                        },
+                        {
+                          cover: "from-[#7C3AED] via-[#6D28D9] to-[#5B21B6]",
+                          spine: "bg-[#4C1D95]",
+                          badge: "bg-violet-200/20 text-violet-100 border-violet-200/30",
+                          ring: "ring-violet-500/50",
+                        },
+                        {
+                          cover: "from-[#059669] via-[#047857] to-[#065F46]",
+                          spine: "bg-[#064E3B]",
+                          badge: "bg-emerald-200/20 text-emerald-100 border-emerald-200/30",
+                          ring: "ring-emerald-500/50",
+                        },
+                        {
+                          cover: "from-[#D97706] via-[#B45309] to-[#92400E]",
+                          spine: "bg-[#78350F]",
+                          badge: "bg-amber-200/20 text-amber-100 border-amber-200/30",
+                          ring: "ring-amber-500/50",
+                        },
+                      ];
+                      const coverPal = coverPalettes[idx % coverPalettes.length];
+
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setActiveNoteIdx(idx)}
+                          style={{ transformStyle: "preserve-3d" }}
+                          className={`group relative h-44 w-36 shrink-0 text-left transition-all duration-300 focus:outline-none ${
+                            selected
+                              ? "-translate-y-2.5 scale-[1.04]"
+                              : "hover:-translate-y-2"
+                          }`}
+                        >
+                          {/* 3D Back Cover + Stacked Paper Pages Block */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-1.5 right-0 bottom-0 left-2 rounded-r-lg rounded-l-sm bg-slate-800/85 shadow-[8px_12px_22px_rgba(15,23,42,0.28)] dark:bg-black/80"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-1 right-0.5 bottom-1 left-2 rounded-r-md border-r border-b border-slate-300"
+                            style={{
+                              backgroundImage:
+                                "repeating-linear-gradient(to right, #f8fafc 0px, #f8fafc 2px, #cbd5e1 3px)",
+                            }}
+                          />
+
+                          {/* 3D Colored Hardcover Front */}
+                          <span
+                            className={`relative flex h-full w-[calc(100%-6px)] flex-col justify-between overflow-hidden rounded-r-lg rounded-l-[3px] bg-gradient-to-br p-3.5 pl-5 text-white shadow-[3px_4px_12px_rgba(15,23,42,0.25)] transition-transform duration-300 group-hover:[transform:rotateY(-14deg)] ${
+                              coverPal.cover
+                            } ${
                               selected
-                                ? `${bookTheme.pill} font-bold`
-                                : "text-slate-600 hover:bg-slate-50 hover:text-[#0B132B] dark:text-slate-400 dark:hover:bg-slate-900/60"
+                                ? `ring-4 ${coverPal.ring} [transform:rotateY(-12deg)]`
+                                : ""
                             }`}
+                            style={{ transformOrigin: "left center" }}
                           >
-                            <span className="truncate pr-2">
-                              <span className="mr-1.5 font-mono text-[10px] opacity-70">
+                            {/* 3D Spine Binding & Crease */}
+                            <span
+                              aria-hidden="true"
+                              className={`absolute inset-y-0 left-0 w-3.5 ${coverPal.spine}`}
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-y-0 left-3.5 w-[2px] bg-white/25"
+                            />
+                            {/* Embossed Inner Cover Frame */}
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-2 left-5 rounded-sm border border-white/20"
+                            />
+
+                            {/* Bookmark Ribbon when Open */}
+                            {selected && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute -top-0.5 right-3 h-5 w-2.5 rounded-b-xs bg-amber-300 shadow-xs"
+                              />
+                            )}
+
+                            <div className="relative flex items-center justify-between gap-1">
+                              <span
+                                className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider ${coverPal.badge}`}
+                              >
                                 {m.code}
                               </span>
+                              {m.isCompleted ? (
+                                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+                              ) : !m.unlocked ? (
+                                <Lock className="h-3 w-3 shrink-0 text-white/60" />
+                              ) : null}
+                            </div>
+
+                            <div className="relative line-clamp-3 text-xs font-extrabold leading-snug text-white drop-shadow-xs">
                               {m.title}
-                            </span>
-                            {m.isCompleted ? (
-                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                            ) : !m.unlocked ? (
-                              <Lock className="h-3 w-3 shrink-0 text-slate-300" />
-                            ) : null}
-                          </button>
-                        );
-                      })}
-                    </div>
+                            </div>
+
+                            <div className="relative flex items-center justify-between border-t border-white/15 pt-1.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-white/80">
+                              <span>{m.estimatedHours}h</span>
+                              <span>{selected ? "Open" : "Read →"}</span>
+                            </div>
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
-                </aside>
-
-                {/* Right Exercise Book Reader */}
-                <div className="space-y-4 lg:col-span-8">
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#0b1733]">
-                    <div>
-                      <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${bookTheme.accentText}`}>
-                        {activeMod.code} • {activeMod.estimatedHours}H •{" "}
-                        {activeMod.completedStages}/{activeMod.totalStages} STAGES
-                      </span>
-                      <h2 className="mt-0.5 text-lg font-extrabold tracking-tight text-[#0B132B] dark:text-white">
-                        {activeMod.title}
-                      </h2>
-                    </div>
-
-                    <Link
-                      href={`/modules/${activeMod.slug}`}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold text-white shadow-xs transition ${bookTheme.nextBtn}`}
-                    >
-                      Take Quiz & Labs
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-
-                  <ExerciseBookReader
-                    content={activeMod.tutorialMarkdown}
-                    themeColor={bookColor}
-                    topicTitle={activeMod.title}
-                  />
                 </div>
+
+                {/* Active Book Header Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#0b1733]">
+                  <div>
+                    <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${bookTheme.accentText}`}>
+                      {activeMod.code} • {activeMod.estimatedHours}H •{" "}
+                      {activeMod.completedStages}/{activeMod.totalStages} STAGES
+                    </span>
+                    <h2 className="mt-0.5 text-lg font-extrabold tracking-tight text-[#0B132B] dark:text-white">
+                      {activeMod.title}
+                    </h2>
+                  </div>
+
+                  <Link
+                    href={`/modules/${activeMod.slug}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold text-white shadow-xs transition ${bookTheme.nextBtn}`}
+                  >
+                    Take Quiz &amp; Labs
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                {/* Full-Width Large Exercise Book */}
+                <ExerciseBookReader
+                  content={activeMod.tutorialMarkdown}
+                  themeColor={bookColor}
+                  topicTitle={activeMod.title}
+                />
               </div>
             );
           })()}

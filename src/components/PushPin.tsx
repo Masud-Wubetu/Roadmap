@@ -2,6 +2,32 @@ import React from "react";
 
 export type PinColor = "orange" | "blue" | "purple";
 
+export const NOTE_CARD_PALETTES: Array<{
+  inner: string;
+  num: string;
+  pinColor: PinColor;
+  iconBase: string;
+}> = [
+  {
+    inner: "bg-[#FFF1EA] dark:bg-orange-950/45 dark:border dark:border-orange-900/40",
+    num: "text-[#EA580C] dark:text-orange-400",
+    pinColor: "orange",
+    iconBase: "bg-white/80 text-[#EA580C] group-hover:bg-[#EA580C] group-hover:text-white",
+  },
+  {
+    inner: "bg-[#EAF1FF] dark:bg-blue-950/50 dark:border dark:border-blue-900/40",
+    num: "text-[#2563EB] dark:text-blue-400",
+    pinColor: "blue",
+    iconBase: "bg-white/80 text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white",
+  },
+  {
+    inner: "bg-[#F3EAFF] dark:bg-violet-950/45 dark:border dark:border-violet-900/40",
+    num: "text-[#7C3AED] dark:text-violet-400",
+    pinColor: "purple",
+    iconBase: "bg-white/80 text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white",
+  },
+];
+
 const PIN_PALETTES: Record<
   PinColor,
   { top: string; mid: string; dark: string; highlight: string }

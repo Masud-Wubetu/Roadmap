@@ -1,9 +1,23 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogOut, Moon, Sun, Terminal } from "lucide-react";
+import {
+  BookOpen,
+  Brain,
+  ChevronDown,
+  Flame,
+  Gamepad2,
+  GitBranch,
+  Layers,
+  LogOut,
+  Moon,
+  Rocket,
+  Sun,
+  Trophy,
+  Users,
+} from "lucide-react";
 
 export interface NavUser {
   id: string;
@@ -20,7 +34,7 @@ interface NavbarProps {
   onAuthChange?: () => void;
 }
 
-export function Navbar({ user, onAuthChange }: NavbarProps) {
+export function Navbar({ user, streak, onAuthChange }: NavbarProps) {
   const pathname = usePathname();
   const [dark, setDark] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -32,6 +46,44 @@ export function Navbar({ user, onAuthChange }: NavbarProps) {
   const [githubUsername, setGithubUsername] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [openMenu, setOpenMenu] = useState<"learn" | "compete" | null>(null);
+  const navMenuRef = useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const handleMenuEnter = (menu: "learn" | "compete") => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setOpenMenu(menu);
+  };
+
+  const handleMenuLeave = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenMenu(null);
+    }, 140);
+  };
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (navMenuRef.current && !navMenuRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenu(null);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenu]);
 
   useEffect(() => {
     const saved = localStorage.getItem("shiploop_theme");
@@ -63,31 +115,6 @@ export function Navbar({ user, onAuthChange }: NavbarProps) {
     setDark(next);
     localStorage.setItem("shiploop_theme", next ? "dark" : "light");
     document.documentElement.classList.toggle("dark", next);
-  };
-
-  const handleDemoLogin = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: "demo@roadmap.dev",
-          password: "password123",
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Demo login failed");
-      } else {
-        setAuthOpen(false);
-        onAuthChange?.();
-        window.location.reload();
-      }
-    } finally {
-      setBusy(false);
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -124,19 +151,123 @@ export function Navbar({ user, onAuthChange }: NavbarProps) {
     window.location.reload();
   };
 
-  const navLinks = [
+  const learnItems = [
     {
       href: "/",
-      label: "Roadmap",
-      active: pathname === "/" || pathname.startsWith("/sections") || pathname.startsWith("/modules"),
+      title: "Learning Path",
+      desc: "Guided route through CS Core, Frontend, Backend, DevOps & AI",
+      icon: GitBranch,
+      hoverBg: "hover:bg-[#FFF1EA] dark:hover:bg-orange-950/45",
+      hoverIcon: "group-hover:bg-[#EA580C] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#EA580C] dark:group-hover:text-orange-400",
+    },
+    {
+      href: "/sections/phase-1-foundations",
+      title: "Exercise Book Notes",
+      desc: "GeeksforGeeks study notes with 3D page-turn reader",
+      icon: BookOpen,
+      hoverBg: "hover:bg-[#EAF1FF] dark:hover:bg-blue-950/50",
+      hoverIcon: "group-hover:bg-[#2563EB] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#2563EB] dark:group-hover:text-blue-400",
+    },
+    {
+      href: "/sections/phase-2-html-css",
+      title: "Labs & Micro-Tasks",
+      desc: "Hands-on coding drills and gated conceptual quizzes",
+      icon: Layers,
+      hoverBg: "hover:bg-[#F3EAFF] dark:hover:bg-violet-950/45",
+      hoverIcon: "group-hover:bg-[#7C3AED] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#7C3AED] dark:group-hover:text-violet-400",
+    },
+    {
+      href: user ? `/portfolio/${user.username}` : "/leaderboard",
+      title: "Shipped Projects",
+      desc: "End-to-end capstones, live apps, and architecture notes",
+      icon: Rocket,
+      hoverBg: "hover:bg-[#FFF1EA] dark:hover:bg-orange-950/45",
+      hoverIcon: "group-hover:bg-[#EA580C] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#EA580C] dark:group-hover:text-orange-400",
+    },
+    {
+      href: "/",
+      title: "Spaced Repetition",
+      desc: "Recall queue for missed quiz topics and weak spots",
+      icon: Brain,
+      hoverBg: "hover:bg-[#EAF1FF] dark:hover:bg-blue-950/50",
+      hoverIcon: "group-hover:bg-[#2563EB] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#2563EB] dark:group-hover:text-blue-400",
+    },
+    {
+      href: "/interview-prep",
+      title: "Interview Prep",
+      desc: "Company loops, round tutorials, and trade-off Q&A",
+      icon: Flame,
+      badge: "NEW",
+      hoverBg: "hover:bg-[#F3EAFF] dark:hover:bg-violet-950/45",
+      hoverIcon: "group-hover:bg-[#7C3AED] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#7C3AED] dark:group-hover:text-violet-400",
+    },
+  ];
+
+  const competeItems = [
+    {
+      href: "/leaderboard",
+      title: "Leaderboard",
+      desc: "Where you stand globally by XP, shipped apps & streaks",
+      icon: Trophy,
+      hoverBg: "hover:bg-[#FFF1EA] dark:hover:bg-orange-950/45",
+      hoverIcon: "group-hover:bg-[#EA580C] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#EA580C] dark:group-hover:text-orange-400",
     },
     {
       href: "/reviews",
-      label: "Peer Reviews",
-      active: pathname.startsWith("/reviews"),
+      title: "Peer PR Reviews",
+      desc: "Review fellow builders' code on readability & security",
+      icon: Users,
+      hoverBg: "hover:bg-[#EAF1FF] dark:hover:bg-blue-950/50",
+      hoverIcon: "group-hover:bg-[#2563EB] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#2563EB] dark:group-hover:text-blue-400",
     },
     {
-      href: `/portfolio/${user?.username ?? "demobuilder"}`,
+      href: "/leaderboard",
+      title: "Streak Board",
+      desc: "Track your 14-day coding consistency & freezes",
+      icon: Flame,
+      hoverBg: "hover:bg-[#F3EAFF] dark:hover:bg-violet-950/45",
+      hoverIcon: "group-hover:bg-[#7C3AED] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#7C3AED] dark:group-hover:text-violet-400",
+    },
+    {
+      href: "/arcade",
+      title: "Reward Arcade",
+      desc: "Unlock mini-games after completing gated module stages",
+      icon: Gamepad2,
+      hoverBg: "hover:bg-[#FFF1EA] dark:hover:bg-orange-950/45",
+      hoverIcon: "group-hover:bg-[#EA580C] group-hover:text-white",
+      hoverTitle: "group-hover:text-[#EA580C] dark:group-hover:text-orange-400",
+    },
+  ];
+
+  const learnActive =
+    pathname === "/" ||
+    pathname.startsWith("/sections") ||
+    pathname.startsWith("/modules");
+  const competeActive =
+    pathname.startsWith("/leaderboard") || pathname.startsWith("/reviews");
+
+  const directLinks = [
+    {
+      href: "/interview-prep",
+      label: "Interview Prep",
+      active: pathname.startsWith("/interview-prep"),
+    },
+    {
+      href: "/discuss",
+      label: "Discuss",
+      active: pathname.startsWith("/discuss"),
+    },
+    {
+      href: user ? `/portfolio/${user.username}` : "/leaderboard",
       label: "Portfolio",
       active: pathname.startsWith("/portfolio"),
     },
@@ -197,28 +328,168 @@ export function Navbar({ user, onAuthChange }: NavbarProps) {
             </div>
           </Link>
 
-          {/* Centered Minimal Navigation */}
-          <nav className="hidden items-center gap-9 md:flex">
-            {navLinks.map((item) => (
+          {/* Centered Navigation with Learn & Compete Hover Dropdowns */}
+          <nav
+            ref={navMenuRef}
+            className="relative hidden items-center gap-2 lg:flex"
+          >
+            {/* Learn Hover Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => handleMenuEnter("learn")}
+              onMouseLeave={handleMenuLeave}
+            >
+              <button
+                type="button"
+                aria-expanded={openMenu === "learn"}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                  learnActive || openMenu === "learn"
+                    ? "bg-[#0F7F8E] text-white shadow-xs"
+                    : "border border-slate-200/80 bg-white text-slate-600 hover:border-[#0F7F8E] hover:text-[#0F7F8E] dark:border-slate-800 dark:bg-[#0b1733] dark:text-slate-300"
+                }`}
+              >
+                <span>Learn</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    openMenu === "learn" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {openMenu === "learn" && (
+                <div className="absolute top-full left-0 z-50 w-[520px] max-w-[92vw] pt-2">
+                  <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.14)] dark:border-slate-800 dark:bg-[#0b1733] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+                    <div className="grid grid-cols-2 gap-x-5 gap-y-2.5">
+                      {learnItems.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            onClick={() => setOpenMenu(null)}
+                            className={`group flex items-start gap-3 rounded-xl p-2.5 transition ${item.hoverBg}`}
+                          >
+                            <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition dark:bg-slate-800 dark:text-slate-300 ${item.hoverIcon}`}>
+                              <Icon className="h-4 w-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <div className={`flex items-center gap-2 text-sm font-bold text-[#0B132B] transition-colors dark:text-white ${item.hoverTitle}`}>
+                                <span>{item.title}</span>
+                                {"badge" in item && item.badge && (
+                                  <span className="rounded-full bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-700 dark:bg-amber-950/70 dark:text-amber-300">
+                                    {item.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mt-0.5 text-xs leading-snug text-slate-500 dark:text-slate-400">
+                                {item.desc}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Direct Pill: Interview Prep */}
+            <Link
+              href={directLinks[0].href}
+              className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                directLinks[0].active
+                  ? "bg-[#0F7F8E] text-white shadow-xs"
+                  : "border border-slate-200/80 bg-white text-slate-600 hover:border-[#0F7F8E] hover:text-[#0F7F8E] dark:border-slate-800 dark:bg-[#0b1733] dark:text-slate-300"
+              }`}
+            >
+              {directLinks[0].label}
+            </Link>
+
+            {/* Compete Hover Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => handleMenuEnter("compete")}
+              onMouseLeave={handleMenuLeave}
+            >
+              <button
+                type="button"
+                aria-expanded={openMenu === "compete"}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                  competeActive || openMenu === "compete"
+                    ? "bg-[#0F7F8E] text-white shadow-xs"
+                    : "border border-slate-200/80 bg-white text-slate-600 hover:border-[#0F7F8E] hover:text-[#0F7F8E] dark:border-slate-800 dark:bg-[#0b1733] dark:text-slate-300"
+                }`}
+              >
+                <span>Compete</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    openMenu === "compete" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {openMenu === "compete" && (
+                <div className="absolute top-full left-0 z-50 w-[480px] max-w-[92vw] pt-2">
+                  <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.14)] dark:border-slate-800 dark:bg-[#0b1733] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+                    <div className="grid grid-cols-2 gap-x-5 gap-y-2.5">
+                      {competeItems.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            onClick={() => setOpenMenu(null)}
+                            className={`group flex items-start gap-3 rounded-xl p-2.5 transition ${item.hoverBg}`}
+                          >
+                            <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition dark:bg-slate-800 dark:text-slate-300 ${item.hoverIcon}`}>
+                              <Icon className="h-4 w-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <div className={`text-sm font-bold text-[#0B132B] transition-colors dark:text-white ${item.hoverTitle}`}>
+                                {item.title}
+                              </div>
+                              <p className="mt-0.5 text-xs leading-snug text-slate-500 dark:text-slate-400">
+                                {item.desc}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Direct Pills: Discuss & Portfolio */}
+            {directLinks.slice(1).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-1 text-sm font-medium transition ${
+                className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                   item.active
-                    ? "text-[#0F7F8E] dark:text-teal-400"
-                    : "text-slate-500 hover:text-[#0B132B] dark:text-slate-400 dark:hover:text-white"
+                    ? "bg-[#0F7F8E] text-white shadow-xs"
+                    : "border border-slate-200/80 bg-white text-slate-600 hover:border-[#0F7F8E] hover:text-[#0F7F8E] dark:border-slate-800 dark:bg-[#0b1733] dark:text-slate-300"
                 }`}
               >
                 {item.label}
-                {item.active && (
-                  <span className="absolute right-0 -bottom-1 left-0 h-0.5 rounded-full bg-[#0F7F8E] dark:bg-teal-400" />
-                )}
               </Link>
             ))}
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            {streak && (
+              <Link
+                href="/leaderboard"
+                title={`Active streak: ${streak.currentStreak} days (${streak.freezesRemaining} freezes remaining)`}
+                className="inline-flex items-center gap-1 rounded-full border border-orange-200/80 bg-orange-50/80 px-3 py-1 text-xs font-extrabold text-orange-600 transition hover:bg-orange-100 dark:border-orange-900/60 dark:bg-orange-950/40 dark:text-orange-400"
+              >
+                <Flame className="h-3.5 w-3.5" />
+                {streak.currentStreak}d
+              </Link>
+            )}
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
@@ -251,19 +522,26 @@ export function Navbar({ user, onAuthChange }: NavbarProps) {
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <button
-                  onClick={handleDemoLogin}
-                  disabled={busy}
-                  className="hidden text-xs font-medium text-slate-500 transition hover:text-[#0F7F8E] dark:text-slate-400 sm:inline-block"
-                >
-                  Demo
-                </button>
-                <button
-                  onClick={() => setAuthOpen(true)}
-                  className="rounded-full border border-[#0F7F8E] px-5 py-1.5 text-xs font-semibold text-[#0F7F8E] transition hover:bg-[#0F7F8E] hover:text-white dark:border-teal-400 dark:text-teal-400 dark:hover:bg-teal-500 dark:hover:text-white"
+                  onClick={() => {
+                    setMode("login");
+                    setError("");
+                    setAuthOpen(true);
+                  }}
+                  className="rounded-full border border-[#0F7F8E] px-4 py-1.5 text-xs font-semibold text-[#0F7F8E] transition hover:bg-[#0F7F8E] hover:text-white dark:border-teal-400 dark:text-teal-400 dark:hover:bg-teal-500 dark:hover:text-white"
                 >
                   Sign In
+                </button>
+                <button
+                  onClick={() => {
+                    setMode("signup");
+                    setError("");
+                    setAuthOpen(true);
+                  }}
+                  className="rounded-full bg-[#0F7F8E] px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#0C6A77]"
+                >
+                  Sign Up
                 </button>
               </div>
             )}
@@ -288,22 +566,13 @@ export function Navbar({ user, onAuthChange }: NavbarProps) {
 
             <a
               href="/api/auth/github"
-              className="mb-2.5 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0B132B] py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:bg-white dark:text-[#0B132B] dark:hover:bg-slate-200"
+              className="mb-4 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0B132B] py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:bg-white dark:text-[#0B132B] dark:hover:bg-slate-200"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
               </svg>
               Continue with GitHub
             </a>
-
-            <button
-              type="button"
-              onClick={handleDemoLogin}
-              disabled={busy}
-              className="mb-4 w-full rounded-full border border-[#0F7F8E]/30 bg-teal-50 py-2 text-xs font-semibold text-[#0F7F8E] transition hover:bg-teal-100 dark:bg-teal-950/60 dark:text-teal-300"
-            >
-              One-Click Demo Builder (demo@roadmap.dev)
-            </button>
 
             <div className="mb-3 flex items-center gap-3">
               <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />

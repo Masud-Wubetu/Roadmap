@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, ExternalLink, GitBranch, ShieldCheck, Users } from "lucide-react";
 import { Navbar, type NavUser } from "@/components/Navbar";
+import { NOTE_CARD_PALETTES, PushPin } from "@/components/PushPin";
 
 interface SubmissionRow {
   id: string;
@@ -95,32 +96,45 @@ export default function PeerReviewsPage() {
         </div>
       </section>
 
-      {/* Clean Workspace Canvas */}
-      <section className="w-full px-4 py-10 sm:px-6">
-        <div className="mx-auto max-w-6xl space-y-6">
+      {/* Exercise-Book Canvas with PushPin Note Cards */}
+      <section className="bg-exercise-book w-full px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-8">
           {msg && (
-            <div className="rounded-xl border border-blue-200 bg-white p-4 text-xs font-semibold text-blue-700 shadow-xs dark:border-blue-900 dark:bg-[#0b1733] dark:text-blue-300">
+            <div className="rounded-xl border border-teal-200 bg-white p-4 text-xs font-semibold text-[#0F7F8E] shadow-xs dark:border-teal-900 dark:bg-[#0b1733] dark:text-teal-300">
               {msg}
             </div>
           )}
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {submissions.map((sub) => {
+          <div className="grid gap-8 pt-2 md:grid-cols-2">
+            {submissions.map((sub, idx) => {
               const isOwn = user?.id === sub.user.id;
               const isReviewing = activeId === sub.id;
+              const pal = NOTE_CARD_PALETTES[idx % NOTE_CARD_PALETTES.length];
+              const tiltClass = idx % 2 === 0 ? "-rotate-[0.6deg]" : "rotate-[0.6deg]";
 
               return (
                 <div
                   key={sub.id}
-                  className="group relative flex min-h-[240px] flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-[#0b1733]"
+                  className={`group relative rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33] ${tiltClass}`}
                 >
+                  <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                    <PushPin color={pal.pinColor} />
+                  </span>
+
+                  <div className={`relative flex min-h-[250px] flex-col justify-between overflow-hidden rounded-xl p-6 ${pal.inner}`}>
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-7xl leading-none opacity-[0.10] ${pal.num}`}
+                    >
+                      ♞
+                    </span>
 
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
+                      <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${pal.num}`}>
                         {sub.module.code} &nbsp;•&nbsp; @{sub.user.username}
                       </span>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-600 transition-all duration-500 ease-in-out group-hover:rotate-[360deg] group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-950/60 dark:text-blue-400">
+                      <span className={`flex h-11 w-11 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] dark:bg-slate-900 ${pal.iconBase}`}>
                         <Users className="h-5 w-5" />
                       </span>
                     </div>
@@ -253,13 +267,14 @@ export default function PeerReviewsPage() {
                         </label>
                         <button
                           type="submit"
-                          className="rounded-full bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                          className="rounded-full bg-[#0F7F8E] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0C6A77]"
                         >
                           Submit Review
                         </button>
                       </div>
                     </form>
                   )}
+                  </div>
                 </div>
               );
             })}

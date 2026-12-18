@@ -4,9 +4,11 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BookOpen,
   Braces,
   Brain,
+  Briefcase,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -15,6 +17,7 @@ import {
   Cpu,
   Database,
   Flame,
+  Gamepad2,
   Gauge,
   GitBranch,
   GitCommit,
@@ -23,12 +26,15 @@ import {
   Layers,
   List,
   Lock,
+  MessageSquare,
   Network,
   Rocket,
   Server,
   ShieldCheck,
   Terminal,
+  Trophy,
   Unlock,
+  Users,
   Workflow,
 } from "lucide-react";
 import { Navbar, type NavUser } from "./Navbar";
@@ -263,6 +269,19 @@ export function RoadmapDashboard() {
   const [expandedReview, setExpandedReview] = useState<string | null>(null);
   const [showAnswers, setShowAnswers] = useState<Record<string, boolean>>({});
   const [trackMenuOpen, setTrackMenuOpen] = useState(false);
+  const [openPrepId, setOpenPrepId] = useState<string | null>("prep-1");
+  const [topBuilders, setTopBuilders] = useState<
+    Array<{
+      rank: number;
+      id: string;
+      name: string;
+      username: string;
+      trackBadge: string;
+      currentStreak: number;
+      projectsDeployed: number;
+      xp: number;
+    }>
+  >([]);
   const trackMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -304,6 +323,10 @@ export function RoadmapDashboard() {
 
   useEffect(() => {
     loadRoadmap();
+    fetch("/api/leaderboard", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => setTopBuilders((j.leaderboard ?? []).slice(0, 3)))
+      .catch(() => {});
   }, [loadRoadmap]);
 
   const handleTrackSwitch = async (trackId: string) => {
@@ -854,22 +877,370 @@ export function RoadmapDashboard() {
         </div>
       </section>
 
-      {/* Deep Navy 4-Stage Execution Loop Section (Screenshot 3 & 5 style) */}
-      <section className="bg-[#061128] py-16 text-white sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              How every module <br />
-              <span className="font-hand text-teal-400">locks in mastery</span>
+      {/* Interview Prep Preview (Matching Learn Exercise-Book & PushPin Card Design) */}
+      <section className="bg-exercise-book w-full border-t border-slate-200/70 px-4 py-16 dark:border-slate-800/80 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0F7F8E] dark:text-teal-400">
+                Engineering Readiness
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                Interview <span className="font-hand text-[#0F7F8E] dark:text-teal-400">Prep</span>
+              </h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Practice explaining core CS, Backend, SQL, and System Design trade-offs before revealing the answer.
+              </p>
+            </div>
+            <Link
+              href="/interview-prep"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0F7F8E] px-5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#0C6A77]"
+            >
+              <Briefcase className="h-3.5 w-3.5" />
+              Open 8 Company &amp; Role Tracks
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {["Google", "Amazon", "Meta", "Stripe", "Vercel", "Anthropic", "Cloudflare", "Full-Stack Core", "Custom JD"].map((co) => (
+              <Link
+                key={co}
+                href="/interview-prep"
+                className="rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-[#0F7F8E] hover:text-[#0F7F8E] dark:border-slate-700 dark:bg-[#0b1733] dark:text-slate-300"
+              >
+                {co}
+              </Link>
+            ))}
+          </div>
+
+          <div className="grid gap-6 pt-4 md:grid-cols-3">
+            {[
+              {
+                id: "prep-1",
+                num: "01",
+                tag: "Backend & APIs",
+                q: "How do you make a payment webhook or POST endpoint idempotent?",
+                a: "Require a unique idempotency key stored in a unique DB column inside a transaction; return the stored result on duplicate retries.",
+                icon: Server,
+              },
+              {
+                id: "prep-2",
+                num: "02",
+                tag: "Databases & SQL",
+                q: "How does a B-Tree index speed up reads, and when can it hurt writes?",
+                a: "B-Trees keep sorted keys for O(log n) lookups and range scans, but every INSERT/UPDATE/DELETE must also update each index.",
+                icon: Database,
+              },
+              {
+                id: "prep-3",
+                num: "03",
+                tag: "Frontend & React",
+                q: "When should you use Server Components vs. Client Components in Next.js?",
+                a: "Default to Server Components for data fetching and zero client bundle cost; push 'use client' down to interactive leaf components.",
+                icon: Layers,
+              },
+            ].map((item, idx) => {
+              const open = openPrepId === item.id;
+              const pal = CARD_PALETTES[idx % CARD_PALETTES.length];
+              const PrepIcon = item.icon;
+              const tiltClass = idx % 2 === 0 ? "-rotate-[0.8deg]" : "rotate-[0.8deg]";
+
+              return (
+                <div
+                  key={item.id}
+                  className={`group relative rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33] ${tiltClass}`}
+                >
+                  <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                    <PushPin color={pal.pinColor} />
+                  </span>
+
+                  <div className={`relative flex min-h-[230px] flex-col justify-between overflow-hidden rounded-xl p-6 ${pal.inner}`}>
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-7xl leading-none opacity-[0.12] transition duration-300 group-hover:scale-110 group-hover:opacity-20 ${pal.num}`}
+                    >
+                      ♞
+                    </span>
+
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className={`font-mono text-xl font-extrabold italic tracking-tight ${pal.num}`}>
+                          {item.num}
+                        </span>
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          {item.tag}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 text-base font-extrabold leading-snug text-[#0B132B] dark:text-white">
+                        {item.q}
+                      </h3>
+
+                      {open && (
+                        <p className="mt-3 border-t border-slate-300/50 pt-3 text-xs leading-relaxed text-slate-700 dark:border-slate-700/60 dark:text-slate-200">
+                          {item.a}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={() => setOpenPrepId(open ? null : item.id)}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B132B] transition hover:text-[#0F7F8E] dark:text-slate-200 dark:hover:text-teal-400"
+                      >
+                        <span className="-rotate-12 inline-block text-lg leading-none" aria-hidden="true">♞</span>
+                        {open ? "Hide Answer" : "Reveal Answer →"}
+                      </button>
+
+                      <span
+                        className={`flex h-11 w-11 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] group-hover:shadow-md dark:bg-slate-900 ${pal.iconBase}`}
+                      >
+                        <PrepIcon className="h-5 w-5" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Leaderboard, Discuss & Peer Reviews (Matching Learn Exercise-Book & PushPin Card Design) */}
+      <section className="bg-exercise-book w-full border-t border-slate-200/70 px-4 py-16 dark:border-slate-800/80 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-10">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0F7F8E] dark:text-teal-400">
+              Community &amp; Proof of Work
+            </p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Leaderboard, <span className="font-hand text-[#0F7F8E] dark:text-teal-400">Discuss</span> &amp; Peer Reviews
             </h2>
-            <p className="text-sm leading-relaxed text-slate-400">
+          </div>
+
+          <div className="grid gap-6 pt-3 lg:grid-cols-12">
+            {/* Leaderboard & Streaks Card */}
+            <div className="group relative -rotate-[0.6deg] rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33] lg:col-span-6">
+              <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                <PushPin color={CARD_PALETTES[0].pinColor} />
+              </span>
+
+              <div className={`relative flex h-full flex-col justify-between overflow-hidden rounded-xl p-6 ${CARD_PALETTES[0].inner}`}>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-8xl leading-none opacity-[0.10] ${CARD_PALETTES[0].num}`}
+                >
+                  ♞
+                </span>
+
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <span className={`font-mono text-xl font-extrabold italic ${CARD_PALETTES[0].num}`}>
+                        TOP BUILDERS
+                      </span>
+                      <h3 className="mt-0.5 text-lg font-extrabold text-[#0B132B] dark:text-white">
+                        Leaderboard &amp; Streaks
+                      </h3>
+                    </div>
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] dark:bg-slate-900 ${CARD_PALETTES[0].iconBase}`}
+                    >
+                      <Trophy className="h-6 w-6" />
+                    </span>
+                  </div>
+
+                  <div className="mt-4 space-y-2.5">
+                    {topBuilders.length === 0 ? (
+                      <p className="text-xs text-slate-600 dark:text-slate-300">
+                        Complete module stages or sign in to appear on the leaderboard.
+                      </p>
+                    ) : (
+                      topBuilders.map((b) => (
+                        <Link
+                          key={b.id}
+                          href={`/portfolio/${b.username}`}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-orange-200/70 bg-white/80 px-4 py-2.5 transition hover:bg-white dark:border-orange-900/40 dark:bg-slate-900/70"
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate text-xs font-extrabold text-[#0B132B] dark:text-white">
+                              #{b.rank} {b.name}{" "}
+                              <span className="font-mono font-normal text-slate-400">
+                                @{b.username}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              {b.trackBadge} • {b.projectsDeployed} projects
+                            </div>
+                          </div>
+                          <div className="flex shrink-0 items-center gap-3 text-xs font-bold">
+                            <span className="inline-flex items-center gap-1 text-orange-500">
+                              <Flame className="h-3.5 w-3.5" />
+                              {b.currentStreak}d
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-mono text-[#0F7F8E] dark:text-teal-400">
+                              <Award className="h-3.5 w-3.5" />
+                              {b.xp} XP
+                            </span>
+                          </div>
+                        </Link>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-6">
+                  <Link
+                    href="/leaderboard"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B132B] transition hover:text-[#0F7F8E] dark:text-slate-200 dark:hover:text-teal-400"
+                  >
+                    <span className="-rotate-12 inline-block text-lg leading-none" aria-hidden="true">♞</span>
+                    View Full Leaderboard &amp; Streaks
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Discuss & Peer Reviews Cards */}
+            <div className="flex flex-col justify-between gap-6 lg:col-span-6">
+              <Link
+                href="/discuss"
+                className="group relative block rotate-[0.6deg] rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33]"
+              >
+                <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                  <PushPin color={CARD_PALETTES[1].pinColor} />
+                </span>
+
+                <div className={`relative flex items-center justify-between gap-4 overflow-hidden rounded-xl p-6 ${CARD_PALETTES[1].inner}`}>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-7xl leading-none opacity-[0.12] ${CARD_PALETTES[1].num}`}
+                  >
+                    ♞
+                  </span>
+                  <div>
+                    <span className={`font-mono text-xs font-extrabold uppercase tracking-wider ${CARD_PALETTES[1].num}`}>
+                      Cohort Q&amp;A
+                    </span>
+                    <h3 className="mt-1 text-lg font-extrabold text-[#0B132B] dark:text-white">
+                      Community Discuss
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      Ask debugging questions &amp; share architecture trade-offs
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0B132B] group-hover:text-[#0F7F8E] dark:text-slate-200">
+                      Join Discuss <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] dark:bg-slate-900 ${CARD_PALETTES[1].iconBase}`}
+                  >
+                    <MessageSquare className="h-6 w-6" />
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                href="/reviews"
+                className="group relative block -rotate-[0.6deg] rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33]"
+              >
+                <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                  <PushPin color={CARD_PALETTES[2].pinColor} />
+                </span>
+
+                <div className={`relative flex items-center justify-between gap-4 overflow-hidden rounded-xl p-6 ${CARD_PALETTES[2].inner}`}>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-7xl leading-none opacity-[0.12] ${CARD_PALETTES[2].num}`}
+                  >
+                    ♞
+                  </span>
+                  <div>
+                    <span className={`font-mono text-xs font-extrabold uppercase tracking-wider ${CARD_PALETTES[2].num}`}>
+                      Code Quality Gate
+                    </span>
+                    <h3 className="mt-1 text-lg font-extrabold text-[#0B132B] dark:text-white">
+                      Peer PR Review Hub
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      Review deployed projects on readability, edge cases &amp; security
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0B132B] group-hover:text-[#0F7F8E] dark:text-slate-200">
+                      Review PRs <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] dark:bg-slate-900 ${CARD_PALETTES[2].iconBase}`}
+                  >
+                    <Users className="h-6 w-6" />
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                href="/arcade"
+                className="group relative block rotate-[0.6deg] rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33]"
+              >
+                <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                  <PushPin color={CARD_PALETTES[0].pinColor} />
+                </span>
+
+                <div className={`relative flex items-center justify-between gap-4 overflow-hidden rounded-xl p-6 ${CARD_PALETTES[0].inner}`}>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-7xl leading-none opacity-[0.12] ${CARD_PALETTES[0].num}`}
+                  >
+                    ♞
+                  </span>
+                  <div>
+                    <span className={`font-mono text-xs font-extrabold uppercase tracking-wider ${CARD_PALETTES[0].num}`}>
+                      Mastery Break
+                    </span>
+                    <h3 className="mt-1 text-lg font-extrabold text-[#0B132B] dark:text-white">
+                      Reward Arcade
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      Unlock mini-games by shipping modules &amp; passing gates
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0B132B] group-hover:text-[#0F7F8E] dark:text-slate-200">
+                      Play Arcade <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] dark:bg-slate-900 ${CARD_PALETTES[0].iconBase}`}
+                  >
+                    <Gamepad2 className="h-6 w-6" />
+                  </span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MDC Bootcamp 4-Stage Execution Loop Section */}
+      <section className="bg-exercise-book w-full border-t border-slate-200/70 px-4 py-16 dark:border-slate-800/80 sm:px-6 sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0F7F8E] dark:text-teal-400">
+              5K Muslim Bootcamp • MDC Execution Loop
+            </p>
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#0B132B] dark:text-white sm:text-5xl sm:leading-[1.12]">
+              How every module <br />
+              <span className="font-hand text-[#0F7F8E] dark:text-teal-400">
+                locks in mastery
+              </span>
+            </h2>
+            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
               No passive video playlists. Every module enforces a gated 4-stage execution loop
               combining GeeksforGeeks study notes with verified code shipped.
             </p>
           </div>
 
-          <div className="relative space-y-8 lg:col-span-7">
-            <div className="absolute top-5 bottom-5 left-5 hidden w-px border-l border-dashed border-slate-700 sm:block" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
             {[
               {
                 step: "STEP 1 • 20% TIME",
@@ -895,19 +1266,41 @@ export function RoadmapDashboard() {
                 desc: "Ship an end-to-end build with live URL, GitHub repo, and 5-point architecture rubric to unlock the next module.",
                 icon: Rocket,
               },
-            ].map((item) => {
+            ].map((item, idx) => {
               const Icon = item.icon;
+              const pal = CARD_PALETTES[idx % CARD_PALETTES.length];
+              const tiltClass = idx % 2 === 0 ? "-rotate-[0.6deg]" : "rotate-[0.6deg]";
               return (
-                <div key={item.step} className="relative flex items-start gap-5">
-                  <span className="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F7F8E] text-white shadow-md shadow-[#0F7F8E]/30">
-                    <Icon className="h-4 w-4" />
+                <div
+                  key={item.step}
+                  className={`group relative rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition duration-200 hover:rotate-0 hover:-translate-y-1 dark:border-slate-700/70 dark:bg-[#111c33] ${tiltClass}`}
+                >
+                  <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2">
+                    <PushPin color={pal.pinColor} />
                   </span>
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      {item.step}
+                  <div className={`relative flex h-full flex-col justify-between overflow-hidden rounded-xl p-6 ${pal.inner}`}>
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -right-2 -bottom-4 -rotate-12 select-none text-7xl leading-none opacity-[0.10] ${pal.num}`}
+                    >
+                      ♞
+                    </span>
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`font-mono text-xs font-extrabold uppercase tracking-wider ${pal.num}`}>
+                          {item.step}
+                        </span>
+                        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-xs transition-all duration-500 ease-in-out group-hover:rotate-[360deg] dark:bg-slate-900 ${pal.iconBase}`}>
+                          <Icon className="h-5 w-5" />
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-lg font-extrabold leading-snug text-[#0B132B] dark:text-white">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {item.desc}
+                      </p>
                     </div>
-                    <h3 className="mt-0.5 text-base font-bold text-white">{item.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.desc}</p>
                   </div>
                 </div>
               );
