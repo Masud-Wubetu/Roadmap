@@ -28,6 +28,7 @@ export default function LeaderboardPage() {
   const [user, setUser] = useState<NavUser | null>(null);
   const [rows, setRows] = useState<LeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [last14Days, setLast14Days] = useState<string[]>([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -47,12 +48,15 @@ export default function LeaderboardPage() {
 
   const myEntry = user ? rows.find((r) => r.id === user.id) ?? null : null;
 
-  // Last 14 calendar days for streak strip
-  const last14Days = Array.from({ length: 14 }).map((_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (13 - i));
-    return d.toISOString().slice(0, 10);
-  });
+  // Last 14 calendar days for streak strip (computed on client to satisfy Cache Components prerender)
+  useEffect(() => {
+    const days = Array.from({ length: 14 }).map((_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (13 - i));
+      return d.toISOString().slice(0, 10);
+    });
+    setLast14Days(days);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0B132B] dark:bg-[#060d1f] dark:text-slate-100">
